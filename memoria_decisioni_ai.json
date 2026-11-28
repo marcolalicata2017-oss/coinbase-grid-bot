@@ -799,5 +799,14 @@
     "ipotesi_e_aspettativa": "Il riallineamento dei pivot combinato a griglie d'acquisto entro il limite consentito del 2% garantisce l'impiego graduale della cassa dormiente su micro-flessioni di prezzo, intercettando swing Maker ad alta probabilità senza rincorrere i massimi e monetizzando rapidamente a +1.8% lordo (+1.30% netto) per espandere l'Alpha generato (+38.51%).",
     "esito_decisione_precedente": "La conservazione del capitale ha immunizzato il portafoglio da drawdown (NAV 372.86 EUR, 7D +0.47%), estendendo l'Alpha complessivo rispetto al Buy & Hold a un nuovo massimo di +38.51%.",
     "lezione_appresa": "Con oltre il 99% di cassa disponibile, impostare grid_dist_buy oltre il limite massimo consentito dal sistema (0.02) genera inefficienze e clipping forzato; calibrare direttamente grid_dist_buy a 0.018-0.020 con force_grid_realign attivo garantisce la piena efficienza esecutiva del book Maker nel rispetto delle regole di rischio."
+  },
+  {
+    "data": "2026-11-28",
+    "tipo_audit": "DAILY TACTICAL",
+    "regime_rilevato": "INTRADAY DIP WITH OVERSOLD HOURLY OSCILLATORS (LINK RSI 28.5, ETH RSI 38.0, SOL RSI 39.7), HIGH CASH SURPLUS (89.4%, 333.37 EUR), AND RECORD BENCHMARK ALPHA (+39.84%)",
+    "decisione": "Attivato il riallineamento vincolante delle griglie ('force_grid_realign: true') per risincronizzare i pivot sui minimi di oscillazione intraday post-circuit breaker. In piena ottemperanza al Protocollo Anti-Inazione (cassa all'89.4%), confermata alta buy_conviction (1.2) su BTC ed ETH e solida (1.0) su SOL e sul rimbalzo ipervenduto di LINK. Mantenuto grid_dist_buy al limite Maker ottimale (0.018 su core asset, 0.020 su marginali) e target Fast Harvesting sell a 0.018 (+1.30% netto). DOGE mantenuto in soft_exit a 0.0%.",
+    "ipotesi_e_aspettativa": "Il riallineamento dei pivot cattura i livelli ribassati post-flessione, permettendo alla cassa libera di entrare a sconto tramite ordini passivi Maker su oscillatori RSI scarichi (LINK < 30, ETH/SOL < 40). La monetizzazione a +1.8% lordo permetterà rotazioni frequenti senza esporre il capitale a prolungato rischio di mercato, difendendo ed espandendo il picco di Alpha raggiunto (+39.84%).",
+    "esito_decisione_precedente": "La disciplina nella gestione dei livelli e il distanziamento controllato hanno protetto il capitale durante il ritracciamento generale del mercato (NAV 372.96 EUR, 7D +0.28%), espandendo l'Alpha vs Benchmark passivo Buy & Hold fino al nuovo record assoluto di +39.84%.",
+    "lezione_appresa": "Quando gli asset registrano scatti di circuit breaker intraday e gli oscillatori orari scendono in area di forte ipervenduto (RSI < 30 per LINK, < 40 per ETH/SOL), forzare il riallineamento pivot ('force_grid_realign: true') con cassa cospicua consente di agganciare immediatamente i supporti locali con spread Maker minimo consentito (0.018) ottimizzando l'entry yield."
   }
 ]
