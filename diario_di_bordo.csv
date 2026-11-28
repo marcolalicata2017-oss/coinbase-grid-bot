@@ -1872,3 +1872,5 @@ Data_Ora,Pair,Prezzo_Pivot,EMA50,Saldo_EUR_Pool,Crypto_Posseduta,Trend_OK,RSI,Vo
 2026-11-28 21:31:07,SOL-EUR,64.21,65.02,288.49,0.33600,False,33.3,0.38,62.93,65.37,2.00,1.80,"Attivazione Circuit Breaker (Rottura ATR Floor) 🌊[Downtrend Buy Ladder] 🎯[Fast Harvesting: +1.8%]"
 2026-11-28 21:50:48,SOL-EUR,64.23,65.02,288.49,0.33600,True,33.6,0.84,62.95,65.39,2.00,1.80,"Ripristino Ordine BUY 🌊[Downtrend Buy Ladder] 🎯[Fast Harvesting: +1.8%]"
 2026-11-28 22:10:49,BTC-EUR,54233.79,54702.92,288.49,0.00000,True,41.9,0.03,53149.11,55210.00,2.00,1.80,"Inizializzazione Griglia 🌊[Downtrend Buy Ladder]"
+2026-11-28 22:31:11,BTC-EUR,54263.36,54704.08,288.49,0.00000,True,43.0,0.14,53178.09,55240.10,2.00,1.80,"Inizializzazione Griglia 🌊[Downtrend Buy Ladder]"
+2026-11-28 22:31:13,ADA-EUR,0.13,0.13,288.49,0.00000,True,42.5,0.67,0.13,0.14,2.00,1.80,"Inizializzazione Griglia 🌊[Downtrend Buy Ladder]"
