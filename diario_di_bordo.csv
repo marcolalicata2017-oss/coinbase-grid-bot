@@ -1908,3 +1908,5 @@ Data_Ora,Pair,Prezzo_Pivot,EMA50,Saldo_EUR_Pool,Crypto_Posseduta,Trend_OK,RSI,Vo
 2026-11-29 18:50:50,ETH-EUR,1528.87,1513.78,266.39,0.00000,True,61.9,1.44,1521.23,1556.39,0.50,1.80,"Riallineamento BUY Obsoleto 💧[Anti-Cash Tranche]"
 2026-11-29 19:31:11,SOL-EUR,66.07,65.01,251.38,0.33100,True,62.8,0.61,64.88,67.26,1.80,1.80,"Ripristino Ordine BUY"
 2026-11-29 20:20:53,ETH-EUR,1522.98,1514.47,232.15,0.01261,True,56.7,0.18,1495.57,1550.39,1.80,1.80,"Inizializzazione Griglia"
+2026-11-29 21:01:20,ADA-EUR,0.13,0.13,222.12,37.94000,True,52.6,0.79,0.13,0.13,2.00,1.80,"Inizializzazione Griglia 🌊[Downtrend Buy Ladder]"
+2026-11-29 21:01:21,AVAX-EUR,5.92,5.93,222.12,0.85100,True,54.7,0.56,5.80,6.02,2.00,1.80,"Ripristino Ordine BUY 🌊[Downtrend Buy Ladder]"
