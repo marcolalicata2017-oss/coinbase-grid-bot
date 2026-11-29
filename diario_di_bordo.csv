@@ -1916,3 +1916,4 @@ Data_Ora,Pair,Prezzo_Pivot,EMA50,Saldo_EUR_Pool,Crypto_Posseduta,Trend_OK,RSI,Vo
 2026-11-29 22:01:18,ADA-EUR,0.13,0.13,152.72,37.94000,False,45.3,1.42,0.13,0.13,2.00,1.80,"Inizializzazione Griglia 🌊[Downtrend Buy Ladder]"
 2026-11-29 22:31:08,ADA-EUR,0.13,0.13,152.72,0.00000,True,50.9,0.65,0.13,0.13,2.00,1.80,"Ripristino Ordine BUY 🌊[Downtrend Buy Ladder]"
 2026-11-29 22:50:55,ADA-EUR,0.13,0.13,152.72,37.94000,False,49.6,0.80,0.13,0.13,2.00,1.80,"Attivazione Circuit Breaker (Rottura ATR Floor) 🌊[Downtrend Buy Ladder]"
+2026-11-29 23:31:13,ADA-EUR,0.13,0.13,152.72,0.00000,True,55.4,0.59,0.13,0.13,2.00,1.80,"Ripristino Ordine BUY 🌊[Downtrend Buy Ladder]"
