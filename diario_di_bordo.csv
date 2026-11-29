@@ -1895,3 +1895,7 @@ Data_Ora,Pair,Prezzo_Pivot,EMA50,Saldo_EUR_Pool,Crypto_Posseduta,Trend_OK,RSI,Vo
 2026-11-29 11:40:53,BTC-EUR,54065.34,54449.24,255.38,0.00000,True,45.6,2.01,52984.03,55038.52,2.00,1.80,"Inizializzazione Griglia 🌊[Downtrend Buy Ladder]"
 2026-11-29 11:40:54,ETH-EUR,1497.03,1512.96,255.38,0.00000,True,45.9,1.57,1467.09,1523.98,2.00,1.80,"Inizializzazione Griglia 🌊[Downtrend Buy Ladder]"
 2026-11-29 13:01:24,BTC-EUR,53906.47,54426.96,255.38,0.00000,True,40.5,1.66,52828.34,54876.79,2.00,1.80,"Inizializzazione Griglia 🌊[Downtrend Buy Ladder]"
+2026-11-29 13:31:01,SOL-EUR,65.61,64.74,282.13,0.33500,True,62.6,1.29,65.28,66.79,0.50,1.80,"Riallineamento BUY Obsoleto 💧[Anti-Cash Tranche]"
+2026-11-29 13:31:02,LINK-EUR,8.53,8.40,282.13,8.16000,True,68.6,2.28,8.49,8.77,0.50,2.80,"Inizializzazione Griglia 📈[Dynamic Profit HIGH: +2.8%] 💧[Anti-Cash Tranche]"
+2026-11-29 13:31:02,ADA-EUR,0.13,0.13,282.13,0.00000,True,45.1,1.19,0.13,0.13,0.50,1.80,"Inizializzazione Griglia 🌊[Downtrend Buy Ladder] 💧[Anti-Cash Tranche]"
+2026-11-29 13:31:03,AVAX-EUR,5.93,5.94,282.13,0.00000,True,51.7,1.49,5.90,6.03,0.50,1.80,"Inizializzazione Griglia 🌊[Downtrend Buy Ladder] 💧[Anti-Cash Tranche]"
