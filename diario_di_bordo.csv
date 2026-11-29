@@ -1906,3 +1906,4 @@ Data_Ora,Pair,Prezzo_Pivot,EMA50,Saldo_EUR_Pool,Crypto_Posseduta,Trend_OK,RSI,Vo
 2026-11-29 18:20:52,ADA-EUR,0.13,0.13,250.95,0.00000,True,62.2,0.17,0.13,0.14,2.00,1.80,"Riallineamento BUY Obsoleto"
 2026-11-29 18:31:06,SOL-EUR,66.32,64.96,266.39,0.33100,True,70.1,0.85,65.99,67.51,0.50,1.80,"SELL Eseguito su Exchange (Saldo Riallineato)"
 2026-11-29 18:50:50,ETH-EUR,1528.87,1513.78,266.39,0.00000,True,61.9,1.44,1521.23,1556.39,0.50,1.80,"Riallineamento BUY Obsoleto 💧[Anti-Cash Tranche]"
+2026-11-29 19:31:11,SOL-EUR,66.07,65.01,251.38,0.33100,True,62.8,0.61,64.88,67.26,1.80,1.80,"Ripristino Ordine BUY"
