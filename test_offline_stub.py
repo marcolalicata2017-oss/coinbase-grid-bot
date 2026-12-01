@@ -264,6 +264,35 @@ class TestStaleRangeRealign(unittest.TestCase):
         self._diario(5)
         self.assertTrue(bot.ordine_buy_obsoleto("ADA-EUR", 1.0, True, ema50=1.0, atr=0.02))
 
+class TestRicentroSoloBuy(unittest.TestCase):
+    """Ricentro veloce in range: il SELL esistente non va ne' cancellato ne' ripiazzato."""
+    def setUp(self):
+        reset()
+        if os.path.exists("diario_di_bordo.csv"): os.remove("diario_di_bordo.csv")
+        self.cancelled = []
+        bot.cancella_ordini_pair = _ORIG["cancella_ordini_pair"]
+        bot.client.cancel_orders = lambda order_ids: self.cancelled.extend(order_ids)
+    def _run(self, buy_px, buy_h, ema50=1.0, atr=0.02, ids=("BUYID", "SELLID")):
+        def o(side, p, h, i):
+            d = order(side, p, h); d["order_id"] = i; return d
+        bot.client.open_orders = [o("BUY", buy_px, buy_h, "BUYID"), o("SELL", 1.05, 13, "SELLID")]
+        bot.ottieni_dati_mercato_avanzati = lambda p: (1.0, ema50, atr, 0, 0.01, 50.0, 1.0)
+        balances(eur_tot=400, eur_disp=400, crypto=100.0)
+        bot.recupera_ordini_pair = lambda p: ids
+        bot.esegui_gestione_asset("ADA-EUR", 1000.0)
+    def test_fast_recenter_keeps_sell(self):
+        self._run(0.972, 13)
+        self.assertEqual(self.cancelled, ["BUYID"])
+        self.assertEqual(len(sides("BUY")), 1)
+        self.assertEqual(len(sides("SELL")), 0)
+    def test_normal_36h_path_unchanged(self):
+        self._run(0.972, 40)
+        self.assertEqual(sorted(self.cancelled), ["BUYID", "SELLID"])
+        self.assertEqual(len(sides("SELL")), 1)
+    def test_no_sell_present_places_buy_only_anyway(self):
+        self._run(0.972, 13, ids=("BUYID", None))
+        self.assertEqual(len(sides("BUY")), 1)
+
 class TestGestioneAsset(unittest.TestCase):
     """esegui_gestione_asset con mercato e ordini finti."""
     def setUp(self):
@@ -404,3 +433,4 @@ class TestNotificheTelegram(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
