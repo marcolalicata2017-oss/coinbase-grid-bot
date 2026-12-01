@@ -894,7 +894,7 @@ def cancella_ordini_pair(product_id, cancella_solo_buy=False):
 # ==========================================
 def piazza_nuova_griglia(pair, prezzo_rif, autorizza_buy=True, motivo_reset="Reset", 
                          ema50=0.0, atr=0.0, returns_24h=0.0, vol_24h=0.0, rsi=50.0, volume_ratio=1.0,
-                         valore_totale_portafoglio=0.0):
+                         valore_totale_portafoglio=0.0, solo_buy=False):
     global ULTIMO_STATO_CB
     cfg = CONFIG_ASSETS[pair]
     symbol_crypto = pair.split("-")[0]
@@ -946,13 +946,15 @@ def piazza_nuova_griglia(pair, prezzo_rif, autorizza_buy=True, motivo_reset="Res
     grid_dist_buy = min(max(grid_dist_buy, min_buy), max_buy)
     grid_dist_sell = min(max(grid_dist_sell, min_sell), max_sell)
 
-    cancella_ordini_pair(pair)
+    cancella_ordini_pair(pair, cancella_solo_buy=solo_buy)
 
     saldo_eur_totale, saldo_eur_disp, dict_cripto_totale, dict_cripto_disp = controlla_saldi_globali()
     crypto_posseduta_disp = dict_cripto_disp.get(symbol_crypto, 0.0)
 
     if (crypto_posseduta_disp * prezzo_rif) < 0.50:
         crypto_posseduta_disp = 0.0
+    if solo_buy:
+        crypto_posseduta_disp = 0.0   # ricentro solo-BUY: il SELL esistente resta com'e'
 
     # 4. Anti-cash: cash alto da giorni (storico) E adesso (saldi live), non in downtrend
     tranche_anti_cash = False
@@ -1188,8 +1190,10 @@ def esegui_gestione_asset(pair, valore_totale_portafoglio, forza_realign=False):
 
     # 9b. BUY esistente ma vecchio (>=36h) o prezzo scappato: si riallinea anche senza flag AI
     if id_buy is not None and trend_ok and not sovrappesato and buy_conviction > 0 and ordine_buy_obsoleto(pair, prezzo_attuale, richiedi_esistente=True, ema50=ema50, atr=atr):
-        print(f"♻️ [STALE BUY {pair}] BUY vecchio o lontano dal prezzo: riallineo.", flush=True)
-        piazza_nuova_griglia(pair=pair, prezzo_rif=prezzo_attuale, autorizza_buy=trend_ok, motivo_reset="Riallineamento BUY Obsoleto",
+        # ricentro "veloce" (solo grazie alla regola range): tocca SOLO il BUY, il SELL esistente resta
+        solo_buy_veloce = (id_sell is not None) and not ordine_buy_obsoleto(pair, prezzo_attuale, richiedi_esistente=True)
+        print(f"♻️ [STALE BUY {pair}] BUY vecchio o lontano dal prezzo: riallineo{' (solo BUY, SELL invariato)' if solo_buy_veloce else ''}.", flush=True)
+        piazza_nuova_griglia(pair=pair, prezzo_rif=prezzo_attuale, autorizza_buy=trend_ok, motivo_reset="Riallineamento BUY Obsoleto", solo_buy=solo_buy_veloce,
                              ema50=ema50, atr=atr, returns_24h=returns_24h, vol_24h=vol_24h, rsi=rsi, volume_ratio=volume_ratio,
                              valore_totale_portafoglio=valore_totale_portafoglio)
         return prezzo_attuale, not trend_ok
@@ -1257,4 +1261,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
