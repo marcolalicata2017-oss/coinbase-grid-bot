@@ -1943,3 +1943,5 @@ Data_Ora,Pair,Prezzo_Pivot,EMA50,Saldo_EUR_Pool,Crypto_Posseduta,Trend_OK,RSI,Vo
 2026-12-01 14:31:13,AVAX-EUR,6.00,5.98,269.11,0.83400,True,51.1,0.61,5.88,6.11,2.00,1.80,"Inizializzazione Griglia"
 2026-12-01 19:40:54,LINK-EUR,8.40,8.43,274.19,8.16000,True,28.1,0.10,8.23,8.55,2.00,1.80,"Riallineamento Totale Post-Audit 🌊[Downtrend Buy Ladder] 🎯[Fast Harvesting: +1.8%] ⚖️[Asset sovrappesato: no nuovi BUY]"
 2026-12-01 22:01:28,AVAX-EUR,6.04,6.01,274.19,0.00000,True,44.1,0.20,5.92,6.15,2.00,1.80,"Riallineamento BUY Obsoleto"
+2026-12-01 22:40:56,BTC-EUR,55134.82,55166.66,224.31,0.00049,True,39.0,0.63,54032.12,56127.25,2.00,1.80,"Inizializzazione Griglia 🌊[Downtrend Buy Ladder] 🎯[Fast Harvesting: +1.8%]"
+2026-12-01 22:40:57,ETH-EUR,1528.70,1537.89,224.31,0.01472,True,33.4,1.09,1498.13,1556.22,2.00,1.80,"Inizializzazione Griglia 🌊[Downtrend Buy Ladder] 🎯[Fast Harvesting: +1.8%]"
