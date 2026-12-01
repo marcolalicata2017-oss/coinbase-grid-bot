@@ -219,6 +219,51 @@ class TestStaleRealign(unittest.TestCase):
         bot.client.open_orders = [order("SELL", 1.02, 100)]
         self.assertTrue(bot.ordine_buy_obsoleto("ADA-EUR", 1.0))         # nessun BUY
 
+
+class TestStaleRangeRealign(unittest.TestCase):
+    """Idea 1: ricentro BUY piu' veloce in range (|prezzo-EMA50| <= ATR)."""
+    def setUp(self):
+        reset()
+        if os.path.exists("diario_di_bordo.csv"): os.remove("diario_di_bordo.csv")
+    def _diario(self, n, ore_fa=1):
+        ts = (datetime.now() - timedelta(hours=ore_fa)).strftime("%Y-%m-%d %H:%M:%S")
+        with open("diario_di_bordo.csv", "w") as f:
+            for _ in range(n):
+                f.write(f'{ts},ADA-EUR,1,1,0,0,True,50,1,0,0,1.8,1.8,"Riallineamento BUY Obsoleto"\n')
+    def test_range_12h_with_shift_realigns(self):
+        bot.client.open_orders = [order("BUY", 0.972, 13)]   # deriva 2.8% > 2.5%, spostamento ~1%
+        self.assertTrue(bot.ordine_buy_obsoleto("ADA-EUR", 1.0, True, ema50=1.0, atr=0.02))
+    def test_trend_unchanged_36h(self):
+        bot.client.open_orders = [order("BUY", 0.972, 13)]
+        # fuori range (prezzo 5 ATR sopra EMA): 13h non basta, 3 ore dopo... resta la logica di oggi
+        self.assertFalse(bot.ordine_buy_obsoleto("ADA-EUR", 1.0, True, ema50=0.9, atr=0.02))
+        bot.client.open_orders = [order("BUY", 0.97, 13)]
+        self.assertFalse(bot.ordine_buy_obsoleto("ADA-EUR", 1.0, True, ema50=0.9, atr=0.02))
+        bot.client.open_orders = [order("BUY", 0.97, 37)]
+        self.assertTrue(bot.ordine_buy_obsoleto("ADA-EUR", 1.0, True, ema50=0.9, atr=0.02))
+    def test_no_ema_atr_is_today_behaviour(self):
+        bot.client.open_orders = [order("BUY", 0.97, 13)]
+        self.assertFalse(bot.ordine_buy_obsoleto("ADA-EUR", 1.0, True))
+        bot.client.open_orders = [order("BUY", 0.98, 37)]
+        self.assertTrue(bot.ordine_buy_obsoleto("ADA-EUR", 1.0, True))
+    def test_min_shift_blocks_churn(self):
+        bot.client.open_orders = [order("BUY", 0.982, 13)]   # gia' al posto giusto
+        self.assertFalse(bot.ordine_buy_obsoleto("ADA-EUR", 1.0, True, ema50=1.0, atr=0.02))
+    def test_daily_cap(self):
+        bot.client.open_orders = [order("BUY", 0.972, 13)]
+        self._diario(2)
+        self.assertFalse(bot.ordine_buy_obsoleto("ADA-EUR", 1.0, True, ema50=1.0, atr=0.02))
+        self._diario(1)
+        self.assertTrue(bot.ordine_buy_obsoleto("ADA-EUR", 1.0, True, ema50=1.0, atr=0.02))
+    def test_old_diary_rows_not_counted(self):
+        bot.client.open_orders = [order("BUY", 0.972, 13)]
+        self._diario(5, ore_fa=30)
+        self.assertTrue(bot.ordine_buy_obsoleto("ADA-EUR", 1.0, True, ema50=1.0, atr=0.02))
+    def test_cap_does_not_block_normal_36h(self):
+        bot.client.open_orders = [order("BUY", 0.98, 40)]
+        self._diario(5)
+        self.assertTrue(bot.ordine_buy_obsoleto("ADA-EUR", 1.0, True, ema50=1.0, atr=0.02))
+
 class TestGestioneAsset(unittest.TestCase):
     """esegui_gestione_asset con mercato e ordini finti."""
     def setUp(self):

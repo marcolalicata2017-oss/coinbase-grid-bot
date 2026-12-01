@@ -66,6 +66,11 @@ FEE_MULT_SELL = 3.0          # sell minimo = round-trip fee * 3
 MAX_BUY_DIST = 0.02          # tetto distanza buy (anche in downtrend / alta vol)
 MAX_SELL_DIST = 0.05
 STALE_BUY_ORE = 36           # ordine BUY "vecchio": si riallinea
+STALE_RANGE_ORE = 12         # in range (|prezzo-EMA50| <= 1 ATR) il BUY si riallinea dopo 12h
+STALE_RANGE_DRIFT = 0.025    # e con deriva 2.5% (in range)
+STALE_RANGE_MIN_SHIFT = 0.006  # ricentro in range solo se il nuovo BUY si sposta di almeno 0.6% (> costo round-trip 0.5%)
+STALE_RANGE_MAX_GIORNO = 2   # max ricentri in range per pair nelle ultime 24h (contati dal diario)
+STALE_RANGE_GRID_DIST = 0.018  # distanza BUY stimata per il controllo dello spostamento
 STALE_DRIFT = 0.04           # prezzo piu' di 4% sopra il BUY (cioe' +2% dal piazzamento): si riallinea
 MAX_OVERWEIGHT = 1.25        # niente nuovi BUY se l'asset vale gia' >= 125% del suo peso target
 CASH_ALTO_SOGLIA = 0.70      # cash > 70% del portafoglio
@@ -163,19 +168,54 @@ def dettagli_buy_aperto(product_id):
         return "ERR", None
     return None, None
 
-def ordine_buy_obsoleto(pair, prezzo_attuale, richiedi_esistente=False):
+def ricentri_range_ultime_24h(pair):
+    """Quante volte il diario registra 'Riallineamento BUY Obsoleto' per la pair nelle ultime 24h."""
+    try:
+        limite = datetime.now() - timedelta(hours=24)
+        n = 0
+        with open("diario_di_bordo.csv", newline="", encoding="utf-8") as f:
+            for r in csv.reader(f):
+                if len(r) < 14 or r[1] != pair or "Riallineamento BUY Obsoleto" not in r[13]:
+                    continue
+                try:
+                    if datetime.strptime(r[0], "%Y-%m-%d %H:%M:%S") >= limite:
+                        n += 1
+                except ValueError:
+                    continue
+        return n
+    except Exception:
+        return 0
+
+def ordine_buy_obsoleto(pair, prezzo_attuale, richiedi_esistente=False, ema50=None, atr=None):
     """True se il BUY aperto e' vecchio o il prezzo e' scappato. Se non c'e' nessun BUY
-    ritorna True solo con richiedi_esistente=False. In caso di errore API non fa nulla."""
+    ritorna True solo con richiedi_esistente=False. In caso di errore API non fa nulla.
+    Con ema50 e atr (solo dal punto 9b): se |prezzo-EMA50| <= ATR (range) soglie 12h / 2.5%,
+    con ricentro solo se il nuovo BUY si sposta >= 0.6% e max 2 ricentri/giorno per pair."""
     px, eta = dettagli_buy_aperto(pair)
     if px == "ERR":
         return False
     if px is None:
         return not richiedi_esistente
-    if eta is not None and eta >= STALE_BUY_ORE:
-        return True
-    if prezzo_attuale > 0 and (prezzo_attuale - px) / prezzo_attuale > STALE_DRIFT:
-        return True
-    return False
+    in_range = bool(ema50 and atr and ema50 > 0 and atr > 0 and abs(prezzo_attuale - ema50) <= atr)
+    ore_max, drift_max = (STALE_RANGE_ORE, STALE_RANGE_DRIFT) if in_range else (STALE_BUY_ORE, STALE_DRIFT)
+    obsoleto = False
+    if eta is not None and eta >= ore_max:
+        obsoleto = True
+    if prezzo_attuale > 0 and (prezzo_attuale - px) / prezzo_attuale > drift_max:
+        obsoleto = True
+    if not obsoleto:
+        return False
+    if in_range:
+        # soglie normali ancora superate: nessun limite (comportamento di oggi)
+        normale = (eta is not None and eta >= STALE_BUY_ORE) or \
+                  (prezzo_attuale > 0 and (prezzo_attuale - px) / prezzo_attuale > STALE_DRIFT)
+        if not normale:
+            nuovo = prezzo_attuale * (1.0 - STALE_RANGE_GRID_DIST)
+            if px <= 0 or (nuovo - px) / px < STALE_RANGE_MIN_SHIFT:
+                return False
+            if ricentri_range_ultime_24h(pair) >= STALE_RANGE_MAX_GIORNO:
+                return False
+    return True
 
 def e_sovrappesato(valore_asset, valore_totale, target_pct):
     budget_asset = valore_totale * target_pct / 100.0
@@ -1147,7 +1187,7 @@ def esegui_gestione_asset(pair, valore_totale_portafoglio, forza_realign=False):
         return prezzo_attuale, True
 
     # 9b. BUY esistente ma vecchio (>=36h) o prezzo scappato: si riallinea anche senza flag AI
-    if id_buy is not None and trend_ok and not sovrappesato and buy_conviction > 0 and ordine_buy_obsoleto(pair, prezzo_attuale, richiedi_esistente=True):
+    if id_buy is not None and trend_ok and not sovrappesato and buy_conviction > 0 and ordine_buy_obsoleto(pair, prezzo_attuale, richiedi_esistente=True, ema50=ema50, atr=atr):
         print(f"♻️ [STALE BUY {pair}] BUY vecchio o lontano dal prezzo: riallineo.", flush=True)
         piazza_nuova_griglia(pair=pair, prezzo_rif=prezzo_attuale, autorizza_buy=trend_ok, motivo_reset="Riallineamento BUY Obsoleto",
                              ema50=ema50, atr=atr, returns_24h=returns_24h, vol_24h=vol_24h, rsi=rsi, volume_ratio=volume_ratio,
