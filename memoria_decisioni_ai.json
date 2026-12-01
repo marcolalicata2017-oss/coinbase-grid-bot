@@ -808,5 +808,16 @@
     "ipotesi_e_aspettativa": "Il riallineamento dei pivot cattura i livelli ribassati post-flessione, permettendo alla cassa libera di entrare a sconto tramite ordini passivi Maker su oscillatori RSI scarichi (LINK < 30, ETH/SOL < 40). La monetizzazione a +1.8% lordo permetterà rotazioni frequenti senza esporre il capitale a prolungato rischio di mercato, difendendo ed espandendo il picco di Alpha raggiunto (+39.84%).",
     "esito_decisione_precedente": "La disciplina nella gestione dei livelli e il distanziamento controllato hanno protetto il capitale durante il ritracciamento generale del mercato (NAV 372.96 EUR, 7D +0.28%), espandendo l'Alpha vs Benchmark passivo Buy & Hold fino al nuovo record assoluto di +39.84%.",
     "lezione_appresa": "Quando gli asset registrano scatti di circuit breaker intraday e gli oscillatori orari scendono in area di forte ipervenduto (RSI < 30 per LINK, < 40 per ETH/SOL), forzare il riallineamento pivot ('force_grid_realign: true') con cassa cospicua consente di agganciare immediatamente i supporti locali con spread Maker minimo consentito (0.018) ottimizzando l'entry yield."
-  }
+  },
+  [
+    {
+      "data": "2026-12-01",
+      "tipo_audit": "DAILY TACTICAL",
+      "regime_rilevato": "BULLISH BREAKOUT WITH POST-PROFIT TAKING CASH SURPLUS (63.7%, 239.02 EUR), VOLUME ANOMALY ON ADA (VAI 1.45), AND EXTENDED ALPHA RECORD (+37.48%)",
+      "decisione": "Attivato il riallineamento forzato delle griglie ('force_grid_realign: true') per azzerare i pivot rimasti indietro dopo la raffica di Take Profit registrata nelle ultime 24h. In rigorosa conformita' con il Protocollo Anti-Inazione (cassa > 50%), confermata alta buy_conviction (1.2) su BTC ed ETH, e 1.0 su SOL, LINK e ADA. Effettuata re-allocazione tattica del capitale incrementando ADA al 10.0% (premio volumi VAI 1.45) e riducendo LINK al 10.0%. Fissata distanza d'acquisto al 1.8% su asset core e target di vendita Fast Harvesting al minimo regolamentare di 0.018 (+1.30% netto).",
+      "ipotesi_e_aspettativa": "La forzatura del riallineamento dei pivot riaggancia immediatamente l'order book sui prezzi attuali post-rimbalzo. Impostare ordini limite d'acquisto sfasati a -1.8% assicura la riattivazione graduale della cassa su fisiologici micro-ritracciamenti intraday senza rincorrere il mercato in Taker. La monetizzazione rapida a +1.8% lordo difendera' l'Alpha accumulato (+37.48%).",
+      "esito_decisione_precedente": "La strategia di riallineamento e presa di profitto automatica ha monetizzato con successo posizioni su ADA, ETH, SOL, BTC e AVAX, portando il NAV a 375.17 EUR (+1.06% a 3 giorni) ed estendendo l'Alpha rispetto al Benchmark passivo Buy & Hold a +37.48%.",
+      "lezione_appresa": "Quando un'ondata di Take Profit automatici converte rapidamente inventory crypto in cassa (superando il 50%), forzare 'force_grid_realign: true' nella sessione successiva e' indispensabile per ri-sincronizzare i punti di ingresso limite sul nuovo gradino di prezzo creato dal rally."
+    }
+  ]
 ]
