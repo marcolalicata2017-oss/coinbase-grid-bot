@@ -828,5 +828,14 @@
     "ipotesi_e_aspettativa": "Il riallineamento istantaneo del book di griglia sui prezzi spot correnti consente alla liquidità accumulata dalle vendite recenti di posizionarsi su livelli Maker scontati (-1.8%), intercettando micro-ritracciamenti intraday. Con grid_dist_sell a 0.018, ogni ripartenza genererà Fast Harvesting immediato per preservare ed espandere l'Alpha (+37.87%).",
     "esito_decisione_precedente": "L'esecuzione tattica delle griglie dinamiche e i Take Profit automatici della sessione precedente hanno consolidato il NAV a 373.26 EUR (+0.25% a 3 giorni), mantenendo un Alpha eccezionale (+37.87%) rispetto al benchmark passivo Buy & Hold (-2.60%).",
     "lezione_appresa": "Con cassa al 60.1% a seguito di prese di beneficio automatiche, la riconfigurazione di 'force_grid_realign: true' con spread d'acquisto calibrati a 0.018 sul basket primario è lo strumento quantitativo essenziale per trasformare la liquidità giacente in ordini limite Maker attivi senza incorrere in Taker fee o rincorrere i picchi di prezzo."
+  },
+  {
+    "data": "2026-12-03",
+    "tipo_audit": "DAILY TACTICAL",
+    "regime_rilevato": "MARKET SELL-OFF WITH OVERSOLD BTC RSI (28.8), HIGH VOLUME ANOMALY (BTC VAI 4.30), HEALTHY CASH SURPLUS (45.8%, 170.16 EUR), AND EXTENDED ALPHA RECORD (+47.13%)",
+    "decisione": "Attivato il riallineamento forzato delle griglie ('force_grid_realign: true') per risincronizzare i pivot limite sui minimi presi dallo storno di mercato odierno. Assegnata alta buy_conviction (1.2) sulle large cap BTC ed ETH per accumulare l'ipervenduto, mantenendo conviction solida (1.0) su SOL, LINK e ADA. Impostate griglie d'acquisto Maker al 1.8% e target Fast Harvesting sell al limite regolamentare minimo di 0.018 (+1.30% netto). Confermato DOGE in soft_exit a peso 0.0%.",
+    "ipotesi_e_aspettativa": "Il riallineamento forzato riposiziona immediatamente i livelli d'acquisto sfasati sui nuovi prezzi ribassati post-dump, consentendo alla cassa al 45.8% di catturare ingressi scontati via ordini Maker passivi. Il profit taking rapido al +1.8% lordo permetterà di monetizzare prontamente qualsiasi rimbalzo intraday, espandendo l'Alpha rispetto al Benchmark passivo Buy & Hold.",
+    "esito_decisione_precedente": "La gestione della liquidità e l'esecuzione dinamica dei Take Profit nella sessione precedente hanno protetto integralmente il capitale dal crash di mercato (NAV 371.71 EUR vs crollo del Benchmark Buy & Hold a -12.42%), portando l'Alpha generato dal bot al record storico di +47.13%.",
+    "lezione_appresa": "Quando il mercato subisce uno storno improvviso con BTC RSI < 30 e flussi anomali in vendita (VAI > 4.0), forzare il riallineamento delle griglie con cassa capiente (~45-50%) permette di agganciare immediatamente i supporti passivi Maker senza rincorrere il prezzo, trasformando la volatilità negativa in opportunità di accumulo a sconto."
   }
 ]
