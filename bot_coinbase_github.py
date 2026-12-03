@@ -77,6 +77,11 @@ CASH_ALTO_SOGLIA = 0.70      # cash > 70% del portafoglio
 CASH_ALTO_GIORNI = 3         # per almeno 3 giorni consecutivi
 TRANCHE_PCT_CASH = 0.10      # tranche = 10% del cash libero per asset
 
+SELL_DECADIMENTO_GIORNI = 7     # SELL ancorato al PMC: dopo 7 giorni dall'ultimo acquisto il margine scende
+SELL_MARGINE_DECADUTO = 0.010   # a 1,0% lordo (+0,5% netto con maker 0,25% per lato), mai sotto costo
+SELL_PMC_COPERTURA_MIN = 0.90   # i lotti noti devono coprire almeno il 90% della quantita' posseduta, altrimenti SELL a prezzo corrente
+SELL_TOLLERANZA_KEEP = 0.003    # ricentro solo-BUY: SELL tenuto se entro 0,3% dal target PMC
+
 _FEE_CACHE = None
 _PREC_CACHE = {}
 
@@ -421,7 +426,7 @@ def calcola_kpi_fills(fills, giorni=7):
            "vendite_sotto_costo_7d": 0, "perdita_sotto_costo_7d": 0.0,
            "vendite_sotto_costo_recenti": [], "carico": {},
            "vendite_senza_costo_7d": 0, "valore_senza_costo_7d": 0.0,
-           "vendite_parziali_7d": 0}
+           "vendite_parziali_7d": 0, "carico_ultimo_acquisto": {}}
     if not fills:
         return kpi
     try:
@@ -447,7 +452,7 @@ def calcola_kpi_fills(fills, giorni=7):
             a = f["product"]
             if f["side"] == "BUY":
                 if f["size"] > 0:
-                    lotti.setdefault(a, []).append([f["size"], (q + f["commission"]) / f["size"]])
+                    lotti.setdefault(a, []).append([f["size"], (q + f["commission"]) / f["size"], f["time"]])
             elif f["side"] == "SELL":
                 rem = f["size"]
                 pnl_lordo = 0.0
@@ -496,9 +501,102 @@ def calcola_kpi_fills(fills, giorni=7):
             qta = sum(l[0] for l in ls)
             if qta > 1e-12:
                 kpi["carico"][a] = [qta, sum(l[0] * l[1] for l in ls) / qta]
+                kpi["carico_ultimo_acquisto"][a] = max(l[2] for l in ls)
     except Exception as e:
         print(f"⚠️ Calcolo KPI fill fallito: {e}", flush=True)
     return kpi
+
+_CARICO_CACHE = {"t": 0.0, "v": None}
+
+def carico_posizioni(max_eta_s=120):
+    """{pair: (quantita_lotti_aperti, prezzo_medio_carico_con_fee, data_ultimo_acquisto)} dai fill reali (sola lettura).
+    Vuoto se i fill non sono leggibili: chi usa il valore ripiega sul prezzo corrente."""
+    adesso = time.time()
+    if _CARICO_CACHE["v"] is not None and adesso - _CARICO_CACHE["t"] < max_eta_s:
+        return _CARICO_CACHE["v"]
+    try:
+        fills = recupera_fills(prima_data_storico())
+        if not fills:
+            return {}
+        k = calcola_kpi_fills(fills)
+        v = {a: (c[0], c[1], k["carico_ultimo_acquisto"].get(a)) for a, c in k["carico"].items()}
+    except Exception as e:
+        print(f"⚠️ Calcolo PMC fallito: {e}", flush=True)
+        return {}
+    _CARICO_CACHE["t"], _CARICO_CACHE["v"] = adesso, v
+    return v
+
+def prezzo_sell_target(spot, dist_sell, carico, qta_posseduta, ora=None):
+    """(prezzo_sell, usa_pmc). Normale: spot*(1+dist). Con PMC noto: max(spot, PMC)*(1+dist), cioe'
+    in calo il SELL resta su PMC*(1+margine) e non scende sotto il guadagno previsto; in rialzo e'
+    identico a oggi. Dopo SELL_DECADIMENTO_GIORNI dall'ultimo acquisto il margine sul ramo PMC scende
+    a SELL_MARGINE_DECADUTO (sempre sopra le fee). Lotti non noti o insufficienti: prezzo corrente."""
+    base = spot * (1.0 + dist_sell)
+    if not carico or qta_posseduta <= 0:
+        return base, False
+    q, pmc, ultimo = carico
+    if pmc <= 0 or q < SELL_PMC_COPERTURA_MIN * qta_posseduta:
+        return base, False
+    m = dist_sell
+    if ultimo:
+        try:
+            dt = datetime.fromisoformat(str(ultimo).replace("Z", "+00:00"))
+            eta_g = ((ora or datetime.now(timezone.utc)) - dt).total_seconds() / 86400.0
+            if eta_g >= SELL_DECADIMENTO_GIORNI:
+                m = min(m, SELL_MARGINE_DECADUTO)
+        except ValueError:
+            pass
+    pmc_t = pmc * (1.0 + m)
+    if pmc_t > base:
+        return pmc_t, True
+    return base, False
+
+def dettagli_sell_aperto(product_id):
+    """Prezzo limite del SELL aperto, None se non c'e', "ERR" se l'API fallisce."""
+    try:
+        res = client.list_orders(product_id=product_id, order_status=["OPEN"])
+        ordini = res.get('orders', []) if isinstance(res, dict) else getattr(res, 'orders', [])
+        for o in ordini or []:
+            g = (lambda k: o.get(k)) if isinstance(o, dict) else (lambda k: getattr(o, k, None))
+            if g('side') != "SELL":
+                continue
+            conf = g('order_configuration') or {}
+            lim = conf.get('limit_limit_gtc') if isinstance(conf, dict) else getattr(conf, 'limit_limit_gtc', None)
+            px = lim.get('limit_price') if isinstance(lim, dict) else getattr(lim, 'limit_price', None)
+            return float(px) if px else None
+    except Exception as e:
+        print(f"⚠️ Errore dettagli SELL ({product_id}): {e}", flush=True)
+        return "ERR"
+    return None
+
+def distanza_sell_dinamica(grid_dist_sell_base, rsi, volume_ratio):
+    """Dynamic Profit Progression (rialzo: profitti crescenti). Ritorna (distanza, etichetta)."""
+    if rsi >= 75 and volume_ratio >= 2.0:
+        return max(grid_dist_sell_base * 2.2, 0.038), "P"
+    elif rsi >= 65 and volume_ratio >= 1.5:
+        return max(grid_dist_sell_base * 1.5, 0.028), "H"
+    elif rsi <= 40:
+        return max(grid_dist_sell_base * 0.75, 0.018), "F"
+    return max(grid_dist_sell_base, 0.018), ""
+
+def sell_resta_valido(pair, prezzo, rsi, volume_ratio, qta_posseduta):
+    """Ricentro solo-BUY: True se il SELL esistente puo' restare dov'e'. Se il ramo PMC non domina
+    (rialzo o lotti non noti) resta com'e' (PR #8); altrimenti deve essere entro la tolleranza dal target PMC."""
+    try:
+        cfg = CONFIG_ASSETS[pair]
+        dist, _ = distanza_sell_dinamica(cfg.get("grid_dist_sell", 0.020), rsi, volume_ratio)
+        _, _, min_sell, max_sell = limiti_distanze()
+        dist = min(max(dist, min_sell), max_sell)
+        target, usa_pmc = prezzo_sell_target(prezzo, dist, carico_posizioni().get(pair), qta_posseduta)
+        if not usa_pmc:
+            return True
+        px = dettagli_sell_aperto(pair)
+        if px is None or px == "ERR":
+            return True
+        return abs(px - target) / target <= SELL_TOLLERANZA_KEEP
+    except Exception as e:
+        print(f"⚠️ Controllo SELL vs PMC fallito ({pair}): {e}", flush=True)
+        return True
 
 def statistiche_cassa(giorni=7, soglia=SOGLIA_ALLARME_CASSA):
     """Legge lo storico giornaliero: quota cassa media negli ultimi `giorni`, giorni sopra soglia
@@ -926,18 +1024,13 @@ def piazza_nuova_griglia(pair, prezzo_rif, autorizza_buy=True, motivo_reset="Res
         except: pass
 
     # 2. Dynamic Profit Progression (Adattato alle nuove fee 0.25% maker / 0.50% taker)
-    if rsi >= 75 and volume_ratio >= 2.0:
-        grid_dist_sell = max(grid_dist_sell_base * 2.2, 0.038)
-        label_profit = f" 🚀[Parabolic Momentum: +{grid_dist_sell*100:.1f}%]"
-    elif rsi >= 65 and volume_ratio >= 1.5:
-        grid_dist_sell = max(grid_dist_sell_base * 1.5, 0.028)
-        label_profit = f" 📈[Dynamic Profit HIGH: +{grid_dist_sell*100:.1f}%]"
-    elif rsi <= 40:
-        grid_dist_sell = max(grid_dist_sell_base * 0.75, 0.018)  # Minimo 1.80% (+1.30% netto)
-        label_profit = f" 🎯[Fast Harvesting: +{grid_dist_sell*100:.1f}%]"
-    else:
-        grid_dist_sell = max(grid_dist_sell_base, 0.018)
-        label_profit = ""
+    grid_dist_sell, _k = distanza_sell_dinamica(grid_dist_sell_base, rsi, volume_ratio)
+    label_profit = {
+        "P": f" 🚀[Parabolic Momentum: +{grid_dist_sell*100:.1f}%]",
+        "H": f" 📈[Dynamic Profit HIGH: +{grid_dist_sell*100:.1f}%]",
+        "F": f" 🎯[Fast Harvesting: +{grid_dist_sell*100:.1f}%]",
+        "": "",
+    }[_k]
 
     motivo_reset += label_profit
 
@@ -982,6 +1075,10 @@ def piazza_nuova_griglia(pair, prezzo_rif, autorizza_buy=True, motivo_reset="Res
 
     prezzo_buy_grid = prezzo_rif * (1.0 - grid_dist_buy)
     prezzo_sell = prezzo_rif * (1.0 + grid_dist_sell)
+    if sell_action != "liquidate_all" and not solo_buy and crypto_posseduta_disp > 0:
+        prezzo_sell, _sell_pmc = prezzo_sell_target(prezzo_rif, grid_dist_sell, carico_posizioni().get(pair), crypto_posseduta_disp)
+        if _sell_pmc:
+            motivo_reset += " 🧮[SELL su PMC]"
 
     quantita_buy = (budget_buy_protetto / prezzo_buy_grid) if budget_buy_protetto > 0 else 0.0
     quantita_token_tranche = (budget_riferimento_sell / prezzo_buy_grid) if budget_riferimento_sell > 0 else 0.0
@@ -1192,6 +1289,8 @@ def esegui_gestione_asset(pair, valore_totale_portafoglio, forza_realign=False):
     if id_buy is not None and trend_ok and not sovrappesato and buy_conviction > 0 and ordine_buy_obsoleto(pair, prezzo_attuale, richiedi_esistente=True, ema50=ema50, atr=atr):
         # ricentro "veloce" (solo grazie alla regola range): tocca SOLO il BUY, il SELL esistente resta
         solo_buy_veloce = (id_sell is not None) and not ordine_buy_obsoleto(pair, prezzo_attuale, richiedi_esistente=True)
+        if solo_buy_veloce:
+            solo_buy_veloce = sell_resta_valido(pair, prezzo_attuale, rsi, volume_ratio, crypto_posseduta_disp)
         print(f"♻️ [STALE BUY {pair}] BUY vecchio o lontano dal prezzo: riallineo{' (solo BUY, SELL invariato)' if solo_buy_veloce else ''}.", flush=True)
         piazza_nuova_griglia(pair=pair, prezzo_rif=prezzo_attuale, autorizza_buy=trend_ok, motivo_reset="Riallineamento BUY Obsoleto", solo_buy=solo_buy_veloce,
                              ema50=ema50, atr=atr, returns_24h=returns_24h, vol_24h=vol_24h, rsi=rsi, volume_ratio=volume_ratio,
