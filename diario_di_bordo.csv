@@ -1974,3 +1974,4 @@ Data_Ora,Pair,Prezzo_Pivot,EMA50,Saldo_EUR_Pool,Crypto_Posseduta,Trend_OK,RSI,Vo
 2026-12-03 14:11:00,ETH-EUR,1456.49,1501.61,147.75,0.01494,True,35.4,0.61,1427.36,1482.71,2.00,1.80,"Ripristino Ordine BUY 🌊[Downtrend Buy Ladder] ⚡[ML High Vol] 🎯[Fast Harvesting: +1.8%]"
 2026-12-03 14:11:02,ADA-EUR,0.13,0.13,147.75,0.00000,True,43.9,0.37,0.13,0.13,2.00,1.80,"Ripristino Ordine BUY 🌊[Downtrend Buy Ladder] ⚡[ML High Vol]"
 2026-12-03 14:11:03,AVAX-EUR,5.70,5.85,147.75,0.84500,True,39.7,0.28,5.59,5.80,2.00,1.80,"Inizializzazione Griglia 🌊[Downtrend Buy Ladder] ⚡[ML High Vol] 🎯[Fast Harvesting: +1.8%]"
+2026-12-03 14:21:00,ADA-EUR,0.13,0.13,147.75,55.55000,True,42.4,0.52,0.13,0.13,2.00,1.80,"SELL Eseguito su Exchange (Saldo Riallineato)"
