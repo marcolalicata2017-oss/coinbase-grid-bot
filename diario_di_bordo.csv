@@ -2020,3 +2020,6 @@ Data_Ora,Pair,Prezzo_Pivot,EMA50,Saldo_EUR_Pool,Crypto_Posseduta,Trend_OK,RSI,Vo
 2026-12-04 06:31:11,ETH-EUR,1437.26,1487.63,195.29,0.02909,True,35.9,0.24,1408.51,1500.12,2.00,1.80,"Ripristino Ordine BUY 🌊[Downtrend Buy Ladder] ⚡[ML High Vol] 🎯[Fast Harvesting: +1.8%] 🧮[SELL su PMC]"
 2026-12-04 07:50:51,ETH-EUR,1429.50,1485.35,190.28,0.02910,False,37.2,0.60,1400.91,1500.12,2.00,1.80,"Attivazione Circuit Breaker (Rottura ATR Floor) 🌊[Downtrend Buy Ladder] ⚡[ML High Vol] 🎯[Fast Harvesting: +1.8%] 🧮[SELL su PMC]"
 2026-12-04 08:31:12,SOL-EUR,61.13,63.58,183.04,0.23000,False,45.4,0.32,59.91,63.92,2.00,1.80,"Attivazione Circuit Breaker (Rottura ATR Floor) 🌊[Downtrend Buy Ladder] ⚡[ML High Vol] 🧮[SELL su PMC]"
+2026-12-04 08:40:57,ETH-EUR,1434.36,1483.37,183.04,0.02904,True,43.2,0.77,1405.67,1500.12,2.00,1.80,"Ripristino Ordine BUY 🌊[Downtrend Buy Ladder] ⚡[ML High Vol] 🧮[SELL su PMC]"
+2026-12-04 08:40:58,SOL-EUR,61.86,63.60,183.04,0.23400,True,49.1,0.41,60.62,63.92,2.00,1.80,"Ripristino Ordine BUY 🌊[Downtrend Buy Ladder] ⚡[ML High Vol] 🧮[SELL su PMC]"
+2026-12-04 08:40:59,ADA-EUR,0.13,0.13,183.04,57.08000,True,49.0,0.51,0.12,0.13,2.00,1.80,"Ripristino Ordine BUY 🌊[Downtrend Buy Ladder] ⚡[ML High Vol] 🧮[SELL su PMC]"
