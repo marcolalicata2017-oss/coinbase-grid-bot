@@ -2073,3 +2073,8 @@ Data_Ora,Pair,Prezzo_Pivot,EMA50,Saldo_EUR_Pool,Crypto_Posseduta,Trend_OK,RSI,Vo
 2026-12-05 18:01:24,AVAX-EUR,5.06,5.28,154.64,0.87600,True,50.8,0.01,4.96,5.76,2.00,1.80,"Ripristino Ordine BUY 🌊[Downtrend Buy Ladder] ⚡[ML High Vol] 🧮[SELL su PMC]"
 2026-12-05 18:10:48,AVAX-EUR,5.00,5.28,154.64,0.89400,False,48.2,0.04,4.90,5.76,2.00,1.80,"Attivazione Circuit Breaker (Rottura ATR Floor) 🌊[Downtrend Buy Ladder] ⚡[ML High Vol] 🧮[SELL su PMC]"
 2026-12-05 18:40:59,ADA-EUR,0.11,0.12,154.64,113.90000,False,49.8,0.33,0.11,0.12,2.00,1.80,"Attivazione Circuit Breaker (Rottura ATR Floor) 🌊[Downtrend Buy Ladder] ⚡[ML High Vol] 🧮[SELL su PMC]"
+2026-12-05 19:40:58,ETH-EUR,1218.13,1341.67,154.64,0.04321,False,38.1,0.36,1193.77,1492.01,2.00,1.80,"SELL Eseguito su Exchange (Saldo Riallineato)"
+2026-12-05 19:40:58,SOL-EUR,51.77,56.07,154.64,0.23000,False,45.1,0.48,50.73,63.92,2.00,1.80,"SELL Eseguito su Exchange (Saldo Riallineato)"
+2026-12-05 19:40:59,LINK-EUR,6.65,7.23,154.64,6.65000,False,39.7,0.60,6.51,8.60,2.00,1.80,"SELL Eseguito su Exchange (Saldo Riallineato)"
+2026-12-05 19:40:59,ADA-EUR,0.11,0.12,154.64,113.54000,False,47.2,1.55,0.11,0.12,2.00,1.80,"SELL Eseguito su Exchange (Saldo Riallineato)"
+2026-12-05 19:41:00,AVAX-EUR,4.87,5.26,154.64,0.87600,False,40.9,0.16,4.78,5.76,2.00,1.80,"SELL Eseguito su Exchange (Saldo Riallineato)"
