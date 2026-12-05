@@ -2071,3 +2071,4 @@ Data_Ora,Pair,Prezzo_Pivot,EMA50,Saldo_EUR_Pool,Crypto_Posseduta,Trend_OK,RSI,Vo
 2026-12-05 17:50:52,ETH-EUR,1275.19,1352.08,154.64,0.04420,True,48.5,0.61,1249.69,1492.01,2.00,1.80,"Ripristino Ordine BUY 🌊[Downtrend Buy Ladder] 🧮[SELL su PMC]"
 2026-12-05 18:01:22,ETH-EUR,1254.13,1347.57,154.64,0.04339,False,42.4,0.01,1229.05,1492.01,2.00,1.80,"Attivazione Circuit Breaker (Rottura ATR Floor) 🌊[Downtrend Buy Ladder] ⚡[ML High Vol] 🧮[SELL su PMC]"
 2026-12-05 18:01:24,AVAX-EUR,5.06,5.28,154.64,0.87600,True,50.8,0.01,4.96,5.76,2.00,1.80,"Ripristino Ordine BUY 🌊[Downtrend Buy Ladder] ⚡[ML High Vol] 🧮[SELL su PMC]"
+2026-12-05 18:10:48,AVAX-EUR,5.00,5.28,154.64,0.89400,False,48.2,0.04,4.90,5.76,2.00,1.80,"Attivazione Circuit Breaker (Rottura ATR Floor) 🌊[Downtrend Buy Ladder] ⚡[ML High Vol] 🧮[SELL su PMC]"
