@@ -846,5 +846,14 @@
     "ipotesi_e_aspettativa": "Il riallineamento forzato azzera l'inazione causata da pivot rimasti a livelli superiori rispetto al sell-off intraday. La cassa al 77.3% si posizionerà su ordini limite Maker a -1.8% dai minimi correnti, catturando rimbalzi tecnici senza pagare fee Taker. Il target di realizzo al +1.8% lordo garantirà una rapida rotazione del capitale mantenendo l'Alpha accumulato (+45.93%).",
     "esito_decisione_precedente": "La conservazione del capitale e l'intervento protettivo dei circuit breaker hanno isolato il portafoglio dal crollo diffuso di mercato (NAV 362.42 EUR), espandendo l'Alpha vs Benchmark Buy & Hold a un eccellente +45.93% a fronte di un Benchmark B&H a -14.59%.",
     "lezione_appresa": "Quando intervengono circuit breaker a catena che convertono posizioni in liquidità creando un surplus di cassa (>70%) durante un sell-off, i pivot di griglia rimangono sospesi in alto; forzare 'force_grid_realign: true' è indispensabile per permettere alla liquidità di rientrare come liquidità Maker a prezzi scontati, trasformando i crolli in occasioni di accumulo."
+  },
+  {
+    "data": "2026-12-05",
+    "tipo_audit": "DAILY TACTICAL",
+    "regime_rilevato": "MARKET CAPITULATION DUMP WITH HIGH VOLUME SPIKES (BTC VAI 2.80, ETH VAI 3.44), HEALTHY CASH BUFFER (47.6%, 161.42 EUR), AND RECORD ALL-TIME ALPHA (+49.00%)",
+    "decisione": "Attivato il riallineamento forzato 'force_grid_realign: true' per risincronizzare i pivot di griglia crollati a seguito del sell-off (-11% BTC a 40k, -14% ETH a 1220 EUR). Mantenuta solida buy_conviction (1.2) sulle large-cap (BTC, ETH, SOL) e 1.0 su ADA e LINK, con cassa disponibile al 47.6%. Fissate griglie d'acquisto Maker a 0.018 e target Fast Harvesting sell a 0.018 (+1.30% netto). Confermato DOGE in soft_exit a target 0.0%.",
+    "ipotesi_e_aspettativa": "La forzatura del riallineamento azzera i pivot obsoleti rimasti agganciati ai prezzi pre-dump (48k su BTC e 1.4k su ETH) che bloccavano la ripresa dell'operatività. Gli ordini limite a -1.8% intercetteranno code di liquidazione a sconto via ordini Maker passivi, mentre la chiusura a +1.8% lordo consentirà di monetizzare tempestivamente i rimbalzi di sollievo intraday, preservando l'eccezionale Alpha generato (+49.00%).",
+    "esito_decisione_precedente": "I circuit breaker di griglia e la gestione prudente della liquidità hanno assorbito il collasso generalizzato delle crypto limitando il calo del NAV a 339.11 EUR, mentre il benchmark passivo B&H è precipitato a -26.10%, spingendo l'Alpha al nuovo record assoluto di +49.00%.",
+    "lezione_appresa": "Durante flash dump sistemici con cali >10% intraday e volumi anomali (VAI > 3.0), i pivot di griglia rimangono sospesi sui massimi precedenti provocando paralisi operativa: l'attivazione tempestiva di 'force_grid_realign: true' è indispensabile per ristabilire immediatamente il piazzamento passivo Maker sui nuovi livelli di supporto."
   }
 ]
