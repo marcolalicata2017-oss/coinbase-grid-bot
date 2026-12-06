@@ -2108,3 +2108,4 @@ Data_Ora,Pair,Prezzo_Pivot,EMA50,Saldo_EUR_Pool,Crypto_Posseduta,Trend_OK,RSI,Vo
 2026-12-06 05:10:50,AVAX-EUR,5.04,5.18,149.63,1.89200,True,60.2,0.15,4.93,5.53,2.00,1.80,"Ripristino Ordine BUY 🌊[Downtrend Buy Ladder] ⚡[ML High Vol] 🧮[SELL su PMC]"
 2026-12-06 05:20:53,ADA-EUR,0.11,0.12,149.63,113.02000,True,65.7,0.17,0.11,0.12,2.00,1.80,"Ripristino Ordine BUY 🌊[Downtrend Buy Ladder] ⚡[ML High Vol] 🧮[SELL su PMC]"
 2026-12-06 05:31:15,AVAX-EUR,5.03,5.18,149.63,2.76800,True,66.5,0.03,4.92,5.53,2.00,1.80,"Inizializzazione Griglia 🌊[Downtrend Buy Ladder] ⚡[ML High Vol] 🧮[SELL su PMC]"
+2026-12-06 05:40:51,AVAX-EUR,5.01,5.18,149.63,1.75300,False,65.4,0.05,4.91,5.53,2.00,1.80,"Attivazione Circuit Breaker (Rottura ATR Floor) 🌊[Downtrend Buy Ladder] ⚡[ML High Vol] 🧮[SELL su PMC]"
