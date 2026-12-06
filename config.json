@@ -3,10 +3,10 @@
     "allow_auto_rebalance": true,
     "model": "flexible_bands"
   },
-  "force_grid_realign": false,
+  "force_grid_realign": true,
   "assets": {
     "BTC-EUR": {
-      "target_weight_pct": 30.0,
+      "target_weight_pct": 35.0,
       "grid_dist_buy": 0.018,
       "grid_dist_sell": 0.018,
       "buy_conviction": 1.2,
@@ -35,7 +35,7 @@
       "is_active": true,
       "exit_strategy": "none"
     },
-    "LINK-EUR": {
+    "ADA-EUR": {
       "target_weight_pct": 10.0,
       "grid_dist_buy": 0.018,
       "grid_dist_sell": 0.018,
@@ -45,11 +45,11 @@
       "is_active": true,
       "exit_strategy": "none"
     },
-    "ADA-EUR": {
-      "target_weight_pct": 10.0,
-      "grid_dist_buy": 0.018,
+    "LINK-EUR": {
+      "target_weight_pct": 5.0,
+      "grid_dist_buy": 0.02,
       "grid_dist_sell": 0.018,
-      "buy_conviction": 1.0,
+      "buy_conviction": 0.8,
       "sell_action": "tranche",
       "max_active_levels": 2,
       "is_active": true,
