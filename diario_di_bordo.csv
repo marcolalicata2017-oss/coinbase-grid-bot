@@ -2133,3 +2133,5 @@ Data_Ora,Pair,Prezzo_Pivot,EMA50,Saldo_EUR_Pool,Crypto_Posseduta,Trend_OK,RSI,Vo
 2026-12-06 13:40:53,ETH-EUR,1316.07,1311.66,73.65,0.05953,True,81.1,0.94,1292.38,1464.85,1.80,1.80,"Ripristino Ordine BUY 🧮[SELL su PMC]"
 2026-12-06 13:40:54,SOL-EUR,55.96,55.33,73.65,0.76500,True,74.3,1.17,54.95,59.65,1.80,1.80,"Ripristino Ordine BUY 🧮[SELL su PMC]"
 2026-12-06 13:40:55,ADA-EUR,0.12,0.12,73.65,174.01000,True,62.2,0.54,0.11,0.12,2.00,1.80,"Ripristino Ordine BUY 🌊[Downtrend Buy Ladder] 🧮[SELL su PMC]"
+2026-12-06 15:31:10,SOL-EUR,57.35,55.47,91.98,0.76200,True,73.5,0.31,56.32,59.65,1.80,1.80,"SELL Eseguito su Exchange (Saldo Riallineato)"
+2026-12-06 15:31:11,ADA-EUR,0.12,0.12,91.98,173.26000,True,76.7,0.54,0.12,0.12,1.80,1.80,"SELL Eseguito su Exchange (Saldo Riallineato)"
