@@ -2103,3 +2103,4 @@ Data_Ora,Pair,Prezzo_Pivot,EMA50,Saldo_EUR_Pool,Crypto_Posseduta,Trend_OK,RSI,Vo
 2026-12-06 03:31:09,SOL-EUR,55.20,55.38,154.64,0.00000,True,71.1,0.22,54.10,56.19,2.00,1.80,"Riallineamento BUY Obsoleto 🌊[Downtrend Buy Ladder]"
 2026-12-06 03:31:11,AVAX-EUR,5.11,5.19,154.64,0.00000,True,65.7,0.03,5.01,5.21,2.00,1.80,"Riallineamento BUY Obsoleto 🌊[Downtrend Buy Ladder]"
 2026-12-06 04:40:56,ADA-EUR,0.11,0.12,154.64,113.77000,False,57.9,0.26,0.11,0.12,2.00,1.80,"Attivazione Circuit Breaker (Rottura ATR Floor) 🌊[Downtrend Buy Ladder] ⚡[ML High Vol] 🧮[SELL su PMC]"
+2026-12-06 04:50:54,ADA-EUR,0.11,0.12,154.64,112.79000,True,58.4,0.29,0.11,0.12,2.00,1.80,"Ripristino Ordine BUY 🌊[Downtrend Buy Ladder] ⚡[ML High Vol] 🧮[SELL su PMC]"
