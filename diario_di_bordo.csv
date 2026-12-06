@@ -2120,3 +2120,5 @@ Data_Ora,Pair,Prezzo_Pivot,EMA50,Saldo_EUR_Pool,Crypto_Posseduta,Trend_OK,RSI,Vo
 2026-12-06 10:01:13,BTC-EUR,41322.97,42499.74,133.30,0.00000,True,67.4,0.77,40496.51,42066.78,2.00,1.80,"Inizializzazione Griglia 🌊[Downtrend Buy Ladder] ⚡[ML High Vol]"
 2026-12-06 10:10:55,ETH-EUR,1311.38,1311.14,133.30,0.00000,True,82.2,0.09,1287.78,1334.98,1.80,1.80,"Riallineamento BUY Obsoleto"
 2026-12-06 10:10:57,AVAX-EUR,5.12,5.16,133.30,0.00000,True,70.0,0.02,5.02,5.22,2.00,1.80,"Riallineamento BUY Obsoleto 🌊[Downtrend Buy Ladder]"
+2026-12-06 10:20:57,SOL-EUR,55.55,55.22,133.30,0.46000,True,73.0,0.72,54.55,60.49,1.80,1.80,"SELL Eseguito su Exchange (Saldo Riallineato)"
+2026-12-06 10:20:59,ADA-EUR,0.12,0.12,133.30,0.00000,True,65.2,0.27,0.11,0.12,2.00,1.80,"Riallineamento BUY Obsoleto 🌊[Downtrend Buy Ladder]"
