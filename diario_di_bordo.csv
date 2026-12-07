@@ -2146,3 +2146,4 @@ Data_Ora,Pair,Prezzo_Pivot,EMA50,Saldo_EUR_Pool,Crypto_Posseduta,Trend_OK,RSI,Vo
 2026-12-07 06:20:58,AVAX-EUR,5.37,5.22,56.67,1.01400,True,56.3,0.05,5.26,5.53,2.00,1.80,"SELL Eseguito su Exchange (Saldo Riallineato)"
 2026-12-07 08:31:13,BTC-EUR,44679.83,43003.27,56.67,0.00000,True,70.5,0.24,43875.59,45484.07,1.80,1.80,"Riallineamento BUY Obsoleto"
 2026-12-07 09:31:18,SOL-EUR,57.93,56.27,56.67,1.03300,True,55.0,0.36,56.89,59.41,1.80,1.80,"SELL Eseguito su Exchange (Saldo Riallineato)"
+2026-12-07 10:40:50,BTC-EUR,43909.59,43093.19,48.16,0.00019,True,55.7,0.51,43119.22,44777.01,1.80,1.80,"Inizializzazione Griglia 🧮[SELL su PMC]"
