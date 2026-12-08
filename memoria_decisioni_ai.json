@@ -873,5 +873,14 @@
     "ipotesi_e_aspettativa": "La risincronizzazione forzata azzera la latenza dei pivot orfani generati dalla sequenza di vendite in profitto odierne, piazzando gli ordini limite a -1.8% Maker sui prezzi attuali. Il rafforzamento su ADA alloca capitale sull'altcoin più stabile, mentre la vendita al target minimo regolamentare (+1.8% lordo) massimizzerà il turnover della liquidità, consolidando ed espandendo ulteriormente l'Alpha vs Benchmark passivo (+43.89%).",
     "esito_decisione_precedente": "La rotazione strategica su BTC e l'esecuzione ad alta frequenza dei Take Profit hanno garantito una solida tenuta del capitale (+1.44% a 3 giorni), ampliando il vantaggio competitivo a +43.89% di Alpha a fronte di un Benchmark B&H fermo a -19.23%.",
     "lezione_appresa": "Nelle fasi di rimbalzo a gradini dove si susseguono prese di profitto rapide (Take Profit parziali), il riallineamento forzato immediato impedisce lo stallo operativo delle griglie e permette di reindirizzare la cassa rigenerata verso gli asset a score superiore (ADA/ETH) senza inseguire i prezzi."
+  },
+  {
+    "data": "2026-12-08",
+    "tipo_audit": "DAILY TACTICAL",
+    "regime_rilevato": "LIQUIDITY CRUNCH STATE (CASH 3.8%, 13.09 EUR) WITH SIDEWAYS STABILIZATION NEAR EMA50 AND PERSISTENT HIGH ALPHA (+43.03%)",
+    "decisione": "Attivato il Protocollo Liquidity Crunch: de-escalation della buy_conviction su tutto il paniere (BTC/ETH a 0.6, SOL/ADA a 0.4, AVAX a 0.3, LINK a 0.2) per evitare l'esaurimento della riserva residua. Confermato il rigoroso divieto di vendita a mercato in perdita (No-Loss Rule); mantenuti tutti i target sell al minimo regolamentare di 0.018 (+1.30% netto) per favorire il recupero della cassa via Fast Harvesting Maker.",
+    "ipotesi_e_aspettativa": "La riduzione dell'aggressività d'acquisto congela il consumo della cassa residua e attende l'esecuzione dei Take Profit sulle oscillazioni rialziste intraday. Il piazzamento rigoroso a +1.8% lordo permetterà di rigenerare liquidità Maker senza pagare commissioni Taker, difendendo l'eccezionale surplus di Alpha (+43.03%).",
+    "esito_decisione_precedente": "La gestione tattica ha mantenuto solida la crescita a 3 giorni (+2.56%) consolidando l'Alpha a +43.03%, sebbene i successivi riempimenti di ordini BUY abbiano assorbito la quasi totalità della liquidità libera (scesa a 13.09 EUR).",
+    "lezione_appresa": "Quando la cassa scende sotto la soglia critica del 15% a causa di frequenti fill di acquisto a gradini, è imperativo moderare tempestivamente la buy_conviction e massimizzare la rotazione dei take profit (grid_dist_sell = 0.018) piuttosto che forzare nuovi ingressi, consentendo al portafoglio di autofinanziarsi organicamente attraverso le vendite in guadagno."
   }
 ]
