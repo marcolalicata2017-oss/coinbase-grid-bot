@@ -882,5 +882,14 @@
     "ipotesi_e_aspettativa": "La riduzione dell'aggressività d'acquisto congela il consumo della cassa residua e attende l'esecuzione dei Take Profit sulle oscillazioni rialziste intraday. Il piazzamento rigoroso a +1.8% lordo permetterà di rigenerare liquidità Maker senza pagare commissioni Taker, difendendo l'eccezionale surplus di Alpha (+43.03%).",
     "esito_decisione_precedente": "La gestione tattica ha mantenuto solida la crescita a 3 giorni (+2.56%) consolidando l'Alpha a +43.03%, sebbene i successivi riempimenti di ordini BUY abbiano assorbito la quasi totalità della liquidità libera (scesa a 13.09 EUR).",
     "lezione_appresa": "Quando la cassa scende sotto la soglia critica del 15% a causa di frequenti fill di acquisto a gradini, è imperativo moderare tempestivamente la buy_conviction e massimizzare la rotazione dei take profit (grid_dist_sell = 0.018) piuttosto che forzare nuovi ingressi, consentendo al portafoglio di autofinanziarsi organicamente attraverso le vendite in guadagno."
+  },
+  {
+    "data": "2026-12-09",
+    "tipo_audit": "DAILY TACTICAL",
+    "regime_rilevato": "CRITICAL LIQUIDITY CRUNCH (CASH 0.3%, 1.09 EUR) AMID INTRADAY RECOVERY (BTC +4.7%, ETH +3.6%) WITH STRONG PROTECTED ALPHA (+39.25%)",
+    "decisione": "Applicato il Protocollo Liquidity Crunch ad alta restrizione: abbattimento della buy_conviction a minimi operativi (BTC/ETH a 0.3, SOL/ADA a 0.2, AVAX/LINK a 0.1) per bloccare il reinvestimento immediato delle vendite. Rispettata rigorosamente la No-Loss Rule vietando vendite forzate a mercato. Fissata la griglia sell al minimo regolamentare 0.018 (+1.30% netto) su tutti gli asset per forzare il recupero progressivo della liquidità.",
+    "ipotesi_e_aspettativa": "La netta de-escalation della buy_conviction consentirà alla cassa liberata dai Take Profit intraday di accumularsi gradualmente invece di essere istantaneamente risucchiata in nuovi ordini BUY a gradino. I target di vendita Fast Harvesting a +1.8% lordo monetizzeranno il rimbalzo in corso senza pagare fee Taker, ricostruendo organicamente il cuscinetto di liquidità sopra il 15%.",
+    "esito_decisione_precedente": "La tenuta tattica ha permesso di incassare parziali di profitto sui massimi intraday (ordini sell su BTC, ADA, AVAX nel diario di bordo), ma il contestuale riempimento degli ordini pendenti ha compresso la liquidità a 1.09 EUR, pur preservando un solido Alpha di +39.25% vs benchmark.",
+    "lezione_appresa": "Nelle fasi in cui il rimbalzo si alterna a micro-ritracciamenti rapidi, moderare genericamente la conviction non basta se il numero di ordini BUY attivi assorbe i ricavi delle vendite: in condizioni di Cassa < 1%, la buy_conviction deve essere ridotta drasticamente sotto 0.3 per costringere il bot a trattenere la liquidità incassata dai take profit."
   }
 ]
