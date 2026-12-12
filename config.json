@@ -3,7 +3,7 @@
     "allow_auto_rebalance": true,
     "model": "flexible_bands"
   },
-  "force_grid_realign": false,
+  "force_grid_realign": true,
   "assets": {
     "BTC-EUR": {
       "target_weight_pct": 35.0,
@@ -16,7 +16,7 @@
       "exit_strategy": "none"
     },
     "ETH-EUR": {
-      "target_weight_pct": 30.0,
+      "target_weight_pct": 35.0,
       "grid_dist_buy": 0.02,
       "grid_dist_sell": 0.018,
       "buy_conviction": 0.2,
@@ -26,7 +26,7 @@
       "exit_strategy": "none"
     },
     "SOL-EUR": {
-      "target_weight_pct": 15.0,
+      "target_weight_pct": 10.0,
       "grid_dist_buy": 0.02,
       "grid_dist_sell": 0.018,
       "buy_conviction": 0.1,
