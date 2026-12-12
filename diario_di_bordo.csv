@@ -2203,3 +2203,7 @@ Data_Ora,Pair,Prezzo_Pivot,EMA50,Saldo_EUR_Pool,Crypto_Posseduta,Trend_OK,RSI,Vo
 2026-12-12 02:10:53,AVAX-EUR,5.32,5.24,7.35,1.75600,True,62.8,0.08,5.21,5.42,2.00,1.80,"Ripristino Ordine BUY"
 2026-12-12 04:50:49,ETH-EUR,1356.84,1345.48,16.84,0.08537,True,84.8,0.74,1329.70,1443.26,2.00,1.80,"Ripristino Ordine BUY 🧮[SELL su PMC]"
 2026-12-12 04:50:50,AVAX-EUR,5.46,5.26,16.84,0.96300,True,82.8,1.53,5.35,5.61,2.00,2.80,"Inizializzazione Griglia 📈[Dynamic Profit HIGH: +2.8%]"
+2026-12-12 19:40:58,SOL-EUR,53.32,53.73,11.82,1.41100,True,39.2,0.67,52.25,59.03,2.00,1.80,"SELL Eseguito su Exchange (Saldo Riallineato)"
+2026-12-12 19:40:59,ADA-EUR,0.11,0.12,11.82,348.44000,False,28.1,1.23,0.11,0.12,2.00,1.80,"SELL Eseguito su Exchange (Saldo Riallineato)"
+2026-12-12 19:41:00,LINK-EUR,6.63,6.68,11.82,6.83000,True,28.3,0.96,6.49,8.54,2.00,1.80,"SELL Eseguito su Exchange (Saldo Riallineato)"
+2026-12-12 19:41:02,AVAX-EUR,5.30,5.32,11.82,0.93500,True,17.3,0.53,5.20,5.45,2.00,1.80,"SELL Eseguito su Exchange (Saldo Riallineato)"
