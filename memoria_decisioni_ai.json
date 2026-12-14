@@ -927,5 +927,14 @@
     "ipotesi_e_aspettativa": "La riduzione dell'esposizione target su ADA e il blocco a singolo livello bid su tutte le altcoin arresteranno l'assorbimento immediato della liquidità prodotta dalle vendite Maker. Man mano che i take profit a +1.8% lordo verranno eseguiti sui rimbalzi di BTC, ETH e AVAX, i proventi rimarranno depositati nella cassa libera EUR consentendole di risalire organicamente verso la soglia prudenziale del 15%.",
     "esito_decisione_precedente": "La rigida disciplina sui take profit ha continuato a generare parziali positivi su BTC, ETH e AVAX (come registrato nelle ultime ore sul diario di bordo), difendendo un Alpha notevole a +40.23% contro il benchmark passivo a -17.62%, pur evidenziando una cassa ancora compressa all'11.82 EUR per effetto delle residue code di acquisto.",
     "lezione_appresa": "Nel bilanciamento macro settimanale, la rotazione di peso via dai peggiori performer di momentum (ADA) verso gli asset leader (ETH) deve essere accompagnata dal blocco rigoroso a 1 dei livelli attivi su tutti i satelliti: disinnescare la proliferazione di bid contemporanei è la sola garanzia strutturale per consentire alla cassa di rigenerarsi durante i cicli di take profit."
+  },
+  {
+    "data": "2026-12-14",
+    "tipo_audit": "DAILY TACTICAL",
+    "regime_rilevato": "PERSISTENT CRITICAL LIQUIDITY CRUNCH (CASH 5.0%, 17.02 EUR) WITH OUTSTANDING ALPHA PRESERVATION (+42.56%) AND ETH/BTC TECHNICAL CONSOLIDATION",
+    "decisione": "Implementata la restrizione strutturale di max_active_levels a 1 su tutti i satelliti (SOL, ADA, LINK, AVAX) per bloccare la proliferazione di ordini bid multipli e consentire alla cassa di rigenerarsi. Mantenute le buy_conviction minime (ETH/BTC 0.2, SOL/LINK/AVAX 0.1, ADA 0.05, DOGE 0.0) e confermati i target di vendita al minimo regolamentare di 0.018 (+1.30% netto Maker) a rispetto rigoroso della No-Loss Rule.",
+    "ipotesi_e_aspettativa": "La riduzione a 1 singolo livello attivo sulle altcoin secondarie permetterà ai flussi generati dalle recenti vendite (BTC, ETH, SOL, ADA, LINK) e dai futuri take profit di rimanere stabilizzati nella tesoreria libera invece di essere immediatamente convertiti in ordini bid ladder, favorendo l'ascesa della cassa verso la soglia di sicurezza del 15%.",
+    "esito_decisione_precedente": "La disciplina dei take profit e l'innalzamento di ETH al 40% hanno incrementato la cassa libera da 11.82 EUR a 17.02 EUR grazie a molteplici esecuzioni sell in profitto, spingendo l'Alpha complessivo a +42.56% contro il Benchmark B&H a -19.28%.",
+    "lezione_appresa": "Quando la liquidità comincia a risalire dai minimi assoluti (dal 3.5% al 5.0%), consolidare il blocco di max_active_levels a 1 sulle altcoin satellite è cruciale per impedire un rimbalzo tecnico inverso dell'impegno di cassa, garantendo che i proventi delle vendite Maker vadano a consolidare stabilmente la liquidità."
   }
 ]
