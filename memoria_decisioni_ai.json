@@ -945,5 +945,14 @@
     "ipotesi_e_aspettativa": "La riduzione a un singolo livello attivo su tutti gli asset impedirà all'algoritmo di impegnare immediatamente la liquidità derivante dalle prossime vendite in guadagno, consentendo ai flussi di cassa da Fast Harvesting di accumularsi stabilmente sul saldo EUR libero verso l'obiettivo di sicurezza del 15%.",
     "esito_decisione_precedente": "La disciplina dei take profit ha preservato un solido Alpha (+39.60% vs B&H a -21.29%), ma la presenza di 2 livelli attivi nella configurazione del 14 dicembre ha comportato il pronto riassorbimento della cassa generata dalle vendite in nuovi ordini bid durante lo storno intraday, riportando la liquidità a 1.98 EUR.",
     "lezione_appresa": "In scenari di cassa critica (< 1%), non basta pianificare la riduzione dei livelli: è imperativo allineare effettivamente 'max_active_levels' a 1 sia sui satelliti che sui core asset per blindare la tesoreria ed evitare che ordini di grid bid riassorbano istantaneamente la liquidità generata dai parziali di profitto."
+  },
+  {
+    "data": "2026-12-16",
+    "tipo_audit": "DAILY TACTICAL",
+    "regime_rilevato": "EXTREME LIQUIDITY CRUNCH (CASH 0.6%, 1.98 EUR) WITH RECORD HIGH ALPHA EXPANSION (+41.82%) IN BROAD MARKET CORRECTION",
+    "decisione": "Implementata tassativamente la riduzione di max_active_levels a 1 su tutti gli asset del portafoglio (BTC, ETH, SOL, ADA, LINK, AVAX) per impedire la frammentazione della liquidità residua in ordini bid multipli. Mantenuta la ripartizione target (ETH 40%, BTC 35%, SOL 10%, ADA 5%, LINK 5%, AVAX 5%, DOGE 0% in soft_exit), confermati grid_dist_sell al minimo 0.018 (+1.30% netto Maker) e grid_dist_buy a 0.020, con buy_conviction compressa per proteggere la cassa.",
+    "ipotesi_e_aspettativa": "La configurazione a livello singolo attivo impedirà all'algoritmo di impegnare simultaneamente il saldo EUR disponibile su più livelli della griglia. Non appena i take profit a +1.8% lordo scatteranno sui rimbalzi tecnici, la liquidità Maker confluirà direttamente nella cassa libera EUR senza essere riassorbita all'istante, avviando il recupero organico verso la soglia di sicurezza del 15%.",
+    "esito_decisione_precedente": "La disciplina dei take profit e l'asset allocation difensiva hanno portato l'Alpha al record di +41.82% contro il Benchmark B&H a -24.31%. Tuttavia, la mancata applicazione effettiva di max_active_levels a 1 nel config precedente ha mantenuto la cassa compressa a 1.98 EUR per via del riassorbimento automatico dei proventi delle vendite in nuovi bid su più livelli.",
+    "lezione_appresa": "Nelle condizioni di tesoreria critica (< 1%), la restrizione di 'max_active_levels: 1' deve essere resa effettiva a livello di configurazione JSON sia sui core che sui satelliti: qualsiasi disallineamento operativo che lasci attivi 2 livelli annulla la capacità del Fast Harvesting di ricostituire la riserva EUR."
   }
 ]
