@@ -2258,3 +2258,4 @@ Data_Ora,Pair,Prezzo_Pivot,EMA50,Saldo_EUR_Pool,Crypto_Posseduta,Trend_OK,RSI,Vo
 2026-12-17 14:10:50,AVAX-EUR,5.55,5.32,17.93,0.00000,True,92.7,1.33,5.44,5.65,2.00,1.80,"Ripristino Ordine BUY"
 2026-12-17 14:20:46,AVAX-EUR,5.56,5.33,17.93,0.93700,True,92.3,0.22,5.45,5.66,2.00,1.80,"SELL Eseguito su Exchange (Saldo Riallineato)"
 2026-12-17 14:30:58,AVAX-EUR,5.55,5.33,17.93,0.00000,True,90.5,0.27,5.44,5.65,2.00,1.80,"Ripristino Ordine BUY"
+2026-12-17 14:40:51,AVAX-EUR,5.54,5.33,17.93,0.93700,True,87.2,0.68,5.43,5.64,2.00,1.80,"SELL Eseguito su Exchange (Saldo Riallineato)"
