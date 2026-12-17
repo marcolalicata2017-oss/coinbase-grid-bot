@@ -2242,3 +2242,5 @@ Data_Ora,Pair,Prezzo_Pivot,EMA50,Saldo_EUR_Pool,Crypto_Posseduta,Trend_OK,RSI,Vo
 2026-12-17 04:01:03,AVAX-EUR,5.45,5.23,7.23,0.93700,True,73.1,0.66,5.34,5.55,2.00,1.80,"Ripristino Ordine BUY"
 2026-12-17 12:00:56,ETH-EUR,1338.90,1299.14,12.41,0.08892,True,90.4,0.02,1312.12,1440.87,2.00,1.80,"Ripristino Ordine BUY 🧮[SELL su PMC]"
 2026-12-17 12:00:57,AVAX-EUR,5.55,5.30,12.41,0.93700,True,95.1,0.17,5.44,5.65,2.00,1.80,"Inizializzazione Griglia"
+2026-12-17 12:10:48,ADA-EUR,0.12,0.11,17.93,346.79000,True,94.2,0.57,0.12,0.12,2.00,1.80,"Inizializzazione Griglia ⚖️[Asset sovrappesato: no nuovi BUY]"
+2026-12-17 12:10:48,AVAX-EUR,5.57,5.31,17.93,0.00000,True,95.0,0.38,5.46,5.67,2.00,1.80,"Ripristino Ordine BUY"
