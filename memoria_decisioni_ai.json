@@ -972,5 +972,14 @@
     "ipotesi_e_aspettativa": "Il passaggio effettivo a 1 singolo livello attivo su tutta la griglia impedirà il riassorbimento istantaneo della cassa ad ogni parziale eseguito. Congiuntamente allo scale_out su ETH e AVAX, i proventi delle vendite Maker a +1.8% lordo si accumuleranno nella tesoreria consentendo una risalita organica verso la soglia prudenziale del 15%.",
     "esito_decisione_precedente": "La frequenza delle vendite Maker ha continuato a difendere un Alpha eccezionale (+40.98% vs B&H a -18.14%) e a produrre profitto reale, ma la persistenza di max_active_levels a 2 nella configurazione precedente ha consentito all'algoritmo di impegnare nuovamente la cassa (che era salita fino a 23.11 EUR) in ordini pendenti, arrestandola a 8.07 EUR.",
     "lezione_appresa": "Anche quando i mercati offrono cicli ideali di take profit, l'accumulo di tesoreria non può realizzarsi se il parametro max_active_levels rimane fissato a 2: la restrizione a 1 livello attivo deve essere blindata nel config per garantire che i flussi di Fast Harvesting si trasformino stabilmente in cassa EUR libera."
+  },
+  {
+    "data": "2026-12-19",
+    "tipo_audit": "DAILY TACTICAL",
+    "regime_rilevato": "LIQUIDITY NORMALIZATION (CASH 21.7%, 77.49 EUR) WITH RECORD ALPHA EXPANSION (+44.71%) AND SYSTEM-WIDE PROFIT HARVESTING",
+    "decisione": "Consolidata la tesoreria ripristinata (77.49 EUR, 21.7% di cassa libera). Mantenuta la ripartizione strategica con ETH al 40% e BTC al 35%, affiancati da SOL al 10% (buy_conviction alzata a 0.3 dato il rank 2 e score 71.9). Ridotti i satelliti (SOL, ADA, LINK, AVAX) a max_active_levels: 1 per prevenire la dissipazione della liquidità su griglie secondarie, mantenendo max_active_levels: 2 sui core ETH e BTC. Confermati tutti i target sell al minimo regolamentare di 0.018 (+1.30% netto Maker) e DOGE a 0% in soft_exit.",
+    "ipotesi_e_aspettativa": "La combinazione di cassa stabilizzata sopra il 20% e il confinamento a 1 singolo livello attivo sui satelliti consentirà al fondo di continuare a raccogliere take profit Maker ad alta frequenza senza riassorbire eccessiva liquidità, mantenendo al contempo ETH e BTC pronti a catturare storni tecnici.",
+    "esito_decisione_precedente": "La sequenza di prese di beneficio su ETH, AVAX, ADA, LINK e BTC ha completamente sbloccato la liquidità, facendo balzare la cassa libera da 8.07 EUR (2.4%) a 77.49 EUR (21.7%) ed espandendo l'Alpha al record storico di +44.71% rispetto al Benchmark a -15.49%.",
+    "lezione_appresa": "La persistenza della No-Loss Rule combinata al Fast Harvesting ripaga non appena la volatilità di mercato si trasforma in espansione: consentire ai take profit di chiudersi e limitare i livelli bid simultanei sui satelliti trasforma rapidamente il surplus di capitale in cassa reale protetta."
   }
 ]
