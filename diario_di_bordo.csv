@@ -2326,3 +2326,4 @@ Data_Ora,Pair,Prezzo_Pivot,EMA50,Saldo_EUR_Pool,Crypto_Posseduta,Trend_OK,RSI,Vo
 2026-12-20 17:01:05,ETH-EUR,1447.58,1435.77,89.57,0.00000,True,48.2,0.00,1418.63,1473.64,2.00,1.80,"Riallineamento BUY Obsoleto"
 2026-12-20 19:40:56,SOL-EUR,56.54,55.60,89.57,1.41800,True,61.8,0.55,55.41,58.57,2.00,1.80,"SELL Eseguito su Exchange (Saldo Riallineato)"
 2026-12-20 19:40:56,LINK-EUR,7.45,7.35,89.57,6.91000,True,59.9,0.06,7.30,8.54,2.00,1.80,"SELL Eseguito su Exchange (Saldo Riallineato)"
+2026-12-20 23:10:54,AVAX-EUR,5.57,5.64,84.56,1.80200,True,42.6,0.06,5.46,5.70,2.00,1.80,"Ripristino Ordine BUY 🌊[Downtrend Buy Ladder] 🧮[SELL su PMC]"
