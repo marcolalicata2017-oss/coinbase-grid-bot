@@ -2323,3 +2323,4 @@ Data_Ora,Pair,Prezzo_Pivot,EMA50,Saldo_EUR_Pool,Crypto_Posseduta,Trend_OK,RSI,Vo
 2026-12-20 13:34:19,ADA-EUR,0.13,0.12,112.91,137.42000,True,59.8,1.12,0.12,0.13,2.00,1.80,"SELL Eseguito su Exchange (Saldo Riallineato)"
 2026-12-20 14:01:04,ETH-EUR,1438.84,1435.10,89.57,0.03566,True,31.8,1.00,1410.06,1464.74,2.00,1.80,"Ripristino Ordine BUY 🎯[Fast Harvesting: +1.8%]"
 2026-12-20 14:01:06,ADA-EUR,0.12,0.12,89.57,137.42000,True,46.4,0.71,0.12,0.13,2.00,1.80,"Ripristino Ordine BUY"
+2026-12-20 17:01:05,ETH-EUR,1447.58,1435.77,89.57,0.00000,True,48.2,0.00,1418.63,1473.64,2.00,1.80,"Riallineamento BUY Obsoleto"
