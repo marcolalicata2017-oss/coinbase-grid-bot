@@ -981,5 +981,14 @@
     "ipotesi_e_aspettativa": "La combinazione di cassa stabilizzata sopra il 20% e il confinamento a 1 singolo livello attivo sui satelliti consentirà al fondo di continuare a raccogliere take profit Maker ad alta frequenza senza riassorbire eccessiva liquidità, mantenendo al contempo ETH e BTC pronti a catturare storni tecnici.",
     "esito_decisione_precedente": "La sequenza di prese di beneficio su ETH, AVAX, ADA, LINK e BTC ha completamente sbloccato la liquidità, facendo balzare la cassa libera da 8.07 EUR (2.4%) a 77.49 EUR (21.7%) ed espandendo l'Alpha al record storico di +44.71% rispetto al Benchmark a -15.49%.",
     "lezione_appresa": "La persistenza della No-Loss Rule combinata al Fast Harvesting ripaga non appena la volatilità di mercato si trasforma in espansione: consentire ai take profit di chiudersi e limitare i livelli bid simultanei sui satelliti trasforma rapidamente il surplus di capitale in cassa reale protetta."
+  },
+  {
+    "data": "2026-12-20",
+    "tipo_audit": "SETTIMANALE STRATEGICO",
+    "regime_rilevato": "LIQUIDITY EXPANSION & ALPHA DOMINANCE (CASH 32.2%, 117.45 EUR) WITH RECORD BENCHMARK OUTPERFORMANCE (+47.74% ALPHA) AND STABLE MARKET TREND",
+    "decisione": "Consolidata la tesoreria ricostituita al 32.2% di cassa EUR libera. Confermato l'impianto strategico macro con ETH al 40% (Rank 1, score 73.0) e BTC al 35%, entrambi a buy_conviction 1.0 e max_active_levels 2. Imposto tassativamente max_active_levels: 1 su tutti i satelliti (SOL, ADA, LINK, AVAX) per impedire il riassorbimento dispersivo della cassa su griglie secondarie. Alzata la convinzione d'acquisto di SOL a 0.4 in virtù del rank 2 e score 72.3. DOGE mantenuto a 0% in soft_exit e grid_dist_sell blindato a 0.018 (+1.30% netto Maker) su tutti gli asset.",
+    "ipotesi_e_aspettativa": "La combinazione di cassa robusta (>30%), profondità a 2 livelli riservata unicamente ai pilastri BTC ed ETH e confinamento a singolo livello sui satelliti permetterà di catturare con efficienza gli storni correttivi large-cap, evitando che la liquidità venga intrappolata in altcoin minori e preservando lo straordinario Alpha generato (+47.74%).",
+    "esito_decisione_precedente": "La disciplina sul Fast Harvesting e la chiusura progressiva dei cicli di profitto su ETH, AVAX e ADA hanno portato la cassa libera da 77.49 EUR (21.7%) a 117.45 EUR (32.2%), consolidando l'Alpha a +47.74% rispetto al Benchmark B&H a -15.52%.",
+    "lezione_appresa": "Raggiunta la normalizzazione della tesoreria (>30% cassa), il segreto per prevenire nuove crisi di liquidità consiste nel mantenere rigidamente asimmetrico il parametro 'max_active_levels': 2 livelli sui pilastri ad elevatissima liquidità (BTC/ETH) e rigorosamente 1 livello sui satelliti, trasformando strutturalmente i proventi delle vendite in riserva di sicurezza duratura."
   }
 ]
