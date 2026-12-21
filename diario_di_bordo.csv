@@ -2337,3 +2337,5 @@ Data_Ora,Pair,Prezzo_Pivot,EMA50,Saldo_EUR_Pool,Crypto_Posseduta,Trend_OK,RSI,Vo
 2026-12-21 04:31:07,BTC-EUR,42680.72,43391.18,57.04,0.00092,True,40.2,0.58,41827.11,43708.51,2.00,1.80,"Ripristino Ordine BUY 🌊[Downtrend Buy Ladder] 🧮[SELL su PMC]"
 2026-12-21 04:40:54,BTC-EUR,42603.48,43388.15,57.04,0.00087,False,38.9,0.63,41751.41,43708.51,2.00,1.80,"Attivazione Circuit Breaker (Rottura ATR Floor) 🌊[Downtrend Buy Ladder] 🎯[Fast Harvesting: +1.8%] 🧮[SELL su PMC]"
 2026-12-21 04:50:50,BTC-EUR,42764.70,43394.47,57.04,0.00092,True,41.8,0.71,41909.41,43708.51,2.00,1.80,"Ripristino Ordine BUY 🌊[Downtrend Buy Ladder] 🧮[SELL su PMC]"
+2026-12-21 06:40:54,ETH-EUR,1425.91,1432.45,57.04,0.00000,True,41.3,0.84,1397.39,1451.58,2.00,1.80,"Riallineamento BUY Obsoleto 🌊[Downtrend Buy Ladder]"
+2026-12-21 06:40:57,AVAX-EUR,5.59,5.62,57.04,0.00000,True,48.6,0.00,5.48,5.69,2.00,1.80,"Riallineamento BUY Obsoleto 🌊[Downtrend Buy Ladder]"
