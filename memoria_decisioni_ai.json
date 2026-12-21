@@ -990,5 +990,14 @@
     "ipotesi_e_aspettativa": "La combinazione di cassa robusta (>30%), profondità a 2 livelli riservata unicamente ai pilastri BTC ed ETH e confinamento a singolo livello sui satelliti permetterà di catturare con efficienza gli storni correttivi large-cap, evitando che la liquidità venga intrappolata in altcoin minori e preservando lo straordinario Alpha generato (+47.74%).",
     "esito_decisione_precedente": "La disciplina sul Fast Harvesting e la chiusura progressiva dei cicli di profitto su ETH, AVAX e ADA hanno portato la cassa libera da 77.49 EUR (21.7%) a 117.45 EUR (32.2%), consolidando l'Alpha a +47.74% rispetto al Benchmark B&H a -15.52%.",
     "lezione_appresa": "Raggiunta la normalizzazione della tesoreria (>30% cassa), il segreto per prevenire nuove crisi di liquidità consiste nel mantenere rigidamente asimmetrico il parametro 'max_active_levels': 2 livelli sui pilastri ad elevatissima liquidità (BTC/ETH) e rigorosamente 1 livello sui satelliti, trasformando strutturalmente i proventi delle vendite in riserva di sicurezza duratura."
+  },
+  {
+    "data": "2026-12-21",
+    "tipo_audit": "DAILY TACTICAL",
+    "regime_rilevato": "MARKET-WIDE PULLBACK (-4%/-6%) WITH OVERSOLD RSI CONDITIONS AND RECORD ALPHA EXPANSION (+50.93%)",
+    "decisione": "Corretta formalmente l'impostazione di max_active_levels a 1 su tutti i satelliti (SOL, ADA, LINK, AVAX) per impedire la dispersione della riserva EUR in ordini bid multipli durante la discesa dei prezzi. Mantenuti max_active_levels a 2 esclusivamente sui core ETH (40%) e BTC (35%) con buy_conviction a 1.0 per accumulare lo storno su oscillatori scarichi (RSI < 35). Confermato grid_dist_sell a 0.018 (+1.30% netto Maker) a garanzia della No-Loss Rule e DOGE a 0% in soft_exit.",
+    "ipotesi_e_aspettativa": "Il confinamento dei satelliti a un unico livello attivo bid proteggerà la cassa residua (84.56 EUR, 23.4%) da frammentazioni premature, concentrando la potenza d'acquisto sui pilastri a elevata liquidità (ETH/BTC). Non appena il mercato rimbalzerà dall'ipervenduto tecnico, i take profit a +1.8% lordo monetizzeranno rapidamente i parziali acquistati, reintegrando liquidità in EUR.",
+    "esito_decisione_precedente": "Il sistema ha gestito in modo impeccabile la rotazione e il ritracciamento generale: l'Alpha è salito al nuovo record storico di +50.93% (+31.15% Bot vs -19.78% Benchmark passivo). Gli ordini di acquisto scalari hanno impiegato parte della cassa eccedente a prezzi di sconto, ma i satelliti presentavano ancora 2 livelli attivi nel file di configurazione, rendendo necessaria la correzione odierna a 1 livello.",
+    "lezione_appresa": "Durante le correzioni generalizzate di mercato ad alta volatilità intraday, blindare i satelliti a 'max_active_levels: 1' è vitale per evitare che i rimbalzi parziali riassorbano immediatamente cassa in micro-ladder multipli su asset secondari, preservando le munizioni liquide per i rimbalzi sui large-cap."
   }
 ]
