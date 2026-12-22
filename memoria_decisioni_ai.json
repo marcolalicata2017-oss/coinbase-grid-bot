@@ -999,5 +999,14 @@
     "ipotesi_e_aspettativa": "Il confinamento dei satelliti a un unico livello attivo bid proteggerà la cassa residua (84.56 EUR, 23.4%) da frammentazioni premature, concentrando la potenza d'acquisto sui pilastri a elevata liquidità (ETH/BTC). Non appena il mercato rimbalzerà dall'ipervenduto tecnico, i take profit a +1.8% lordo monetizzeranno rapidamente i parziali acquistati, reintegrando liquidità in EUR.",
     "esito_decisione_precedente": "Il sistema ha gestito in modo impeccabile la rotazione e il ritracciamento generale: l'Alpha è salito al nuovo record storico di +50.93% (+31.15% Bot vs -19.78% Benchmark passivo). Gli ordini di acquisto scalari hanno impiegato parte della cassa eccedente a prezzi di sconto, ma i satelliti presentavano ancora 2 livelli attivi nel file di configurazione, rendendo necessaria la correzione odierna a 1 livello.",
     "lezione_appresa": "Durante le correzioni generalizzate di mercato ad alta volatilità intraday, blindare i satelliti a 'max_active_levels: 1' è vitale per evitare che i rimbalzi parziali riassorbano immediatamente cassa in micro-ladder multipli su asset secondari, preservando le munizioni liquide per i rimbalzi sui large-cap."
+  },
+  {
+    "data": "2026-12-22",
+    "tipo_audit": "DAILY TACTICAL",
+    "regime_rilevato": "CRITICAL LIQUIDITY CRUNCH (CASH 11.5%, 40.65 EUR) FOLLOWING LADDER FILLS WITH OUTSTANDING ALPHA RETENTION (+47.08%)",
+    "decisione": "Imposta rigorosamente la riduzione di max_active_levels a 1 sull'intero portafoglio (compresi BTC ed ETH) per fermare il drenaggio della cassa residua in ladder multipli. Ridotte le buy_conviction a 0.6 su ETH, 0.5 su BTC, 0.2 su SOL e 0.05 sui satelliti ADA/LINK/AVAX. Attivato sell_action a scale_out su ETH e BTC per monetizzare in EUR il 50% di ogni take profit a +1.8% lordo Maker (+1.30% netto), difendendo rigidamente la No-Loss Rule.",
+    "ipotesi_e_aspettativa": "Il confinamento generale a 1 singolo livello attivo combinato allo scale_out sulle chiusure in profitto di ETH e BTC interromperà il loop di riassorbimento automatico del capitale. Le prossime esecuzioni di vendita convoglieranno liquidità fresca direttamente nel saldo EUR, consentendo una risalita organica verso la soglia prudenziale del 20%.",
+    "esito_decisione_precedente": "Il sistema ha difeso un Alpha formidabile (+47.08% vs B&H a -19.44%) assorbendo la correzione di mercato con acquisti scalari su ETH e BTC. Tuttavia, la presenza di max_active_levels a 2 sui satelliti e core nel config ha compresso la cassa a 40.65 EUR (11.5%), innescando la soglia di allerta liquidità.",
+    "lezione_appresa": "Quando la cassa scende sotto il 15%, la riduzione di max_active_levels a 1 deve essere estesa anche ai core asset large-cap con contestuale switch a 'scale_out', impedendo che nuovi micro-ladder assorbano gli ultimi margini di manovra della tesoreria."
   }
 ]
