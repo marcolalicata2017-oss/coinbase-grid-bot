@@ -1008,5 +1008,14 @@
     "ipotesi_e_aspettativa": "Il confinamento generale a 1 singolo livello attivo combinato allo scale_out sulle chiusure in profitto di ETH e BTC interromperà il loop di riassorbimento automatico del capitale. Le prossime esecuzioni di vendita convoglieranno liquidità fresca direttamente nel saldo EUR, consentendo una risalita organica verso la soglia prudenziale del 20%.",
     "esito_decisione_precedente": "Il sistema ha difeso un Alpha formidabile (+47.08% vs B&H a -19.44%) assorbendo la correzione di mercato con acquisti scalari su ETH e BTC. Tuttavia, la presenza di max_active_levels a 2 sui satelliti e core nel config ha compresso la cassa a 40.65 EUR (11.5%), innescando la soglia di allerta liquidità.",
     "lezione_appresa": "Quando la cassa scende sotto il 15%, la riduzione di max_active_levels a 1 deve essere estesa anche ai core asset large-cap con contestuale switch a 'scale_out', impedendo che nuovi micro-ladder assorbano gli ultimi margini di manovra della tesoreria."
+  },
+  {
+    "data": "2026-12-23",
+    "tipo_audit": "DAILY TACTICAL",
+    "regime_rilevato": "PERSISTENT CRITICAL LIQUIDITY CRUNCH (CASH 11.2%, 40.65 EUR) WITH OUTSTANDING BENCHMARK ALPHA (+48.50%) AND SOLID 7D MOMENTUM (+12.17%)",
+    "decisione": "Applicata formalmente e tassativamente la riduzione di max_active_levels a 1 su tutti gli asset del portafoglio per impedire la dispersione della riserva EUR residua in ladder multipli pendenti. Esteso il sell_action a scale_out su ETH, BTC, SOL e AVAX per trattenere in cassa EUR il 50% di ogni take profit Maker a +1.8% lordo. Ridotte lievemente le buy_conviction (ETH 0.5, BTC 0.4, SOL 0.15, satelliti 0.02) e confermato DOGE a 0% in soft_exit.",
+    "ipotesi_e_aspettativa": "Il confinamento rigoroso a 1 solo livello attivo per asset fermerà l'impegno sistematico della cassa residua (40.65 EUR), mentre l'attivazione combinata di scale_out sui 4 asset più performanti/volatili convoglierà parte del capitale disinvestito direttamente nel saldo libero EUR al primo storno rialzista, spingendo la tesoreria verso la soglia di sicurezza del 15-20%.",
+    "esito_decisione_precedente": "Il portafoglio ha mantenuto una solidità straordinaria (+32.08% totale vs -16.42% Benchmark, Alpha +48.50%), ma il mancato aggiornamento di max_active_levels a 1 nel file config ha mantenuto la cassa ferma in zona di allerta critica (11.2%).",
+    "lezione_appresa": "Nelle fasi di cassa compressa (<15%), il blocco a 'max_active_levels: 1' deve essere effettivo e generalizzato nel config.json: anche due soli ordini bid simultanei per pair sono sufficienti a saturare completamente la riserva disponibile impedendo il recupero organico della tesoreria."
   }
 ]
