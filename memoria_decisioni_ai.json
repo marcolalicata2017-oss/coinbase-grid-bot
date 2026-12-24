@@ -1017,5 +1017,14 @@
     "ipotesi_e_aspettativa": "Il confinamento rigoroso a 1 solo livello attivo per asset fermerà l'impegno sistematico della cassa residua (40.65 EUR), mentre l'attivazione combinata di scale_out sui 4 asset più performanti/volatili convoglierà parte del capitale disinvestito direttamente nel saldo libero EUR al primo storno rialzista, spingendo la tesoreria verso la soglia di sicurezza del 15-20%.",
     "esito_decisione_precedente": "Il portafoglio ha mantenuto una solidità straordinaria (+32.08% totale vs -16.42% Benchmark, Alpha +48.50%), ma il mancato aggiornamento di max_active_levels a 1 nel file config ha mantenuto la cassa ferma in zona di allerta critica (11.2%).",
     "lezione_appresa": "Nelle fasi di cassa compressa (<15%), il blocco a 'max_active_levels: 1' deve essere effettivo e generalizzato nel config.json: anche due soli ordini bid simultanei per pair sono sufficienti a saturare completamente la riserva disponibile impedendo il recupero organico della tesoreria."
+  },
+  {
+    "data": "2026-12-24",
+    "tipo_audit": "DAILY TACTICAL",
+    "regime_rilevato": "PERSISTENT CRITICAL LIQUIDITY CRUNCH (CASH 11.3%, 40.65 EUR) WITH STRONG ALPHA RESILIENCE (+45.42%) AND BULLISH RETENTION",
+    "decisione": "Eseguito l'allineamento effettivo nel config.json di max_active_levels: 1 su tutti i pair (ETH, BTC, SOL, ADA, LINK, AVAX) per bloccare l'impegno simultaneo della cassa residua in micro-ladder. Mantenuto sell_action: scale_out sui 4 asset principali (ETH, BTC, SOL, AVAX) per riversare il 50% di ogni take profit direttamente in cassa EUR. Confermato grid_dist_sell al minimo 0.018 (+1.30% netto Maker) e DOGE a 0% in soft_exit.",
+    "ipotesi_e_aspettativa": "La riduzione stringente a 1 singolo livello attivo libererà margine operativo per la tesoreria evitando il collasso della cassa residua (40.65 EUR), mentre i take profit in modalità scale_out raccoglieranno liquidità fresca sui rimbalzi di volatilità senza reinvestirla per intero, favorendo la risalita graduale verso la soglia del 20%.",
+    "esito_decisione_precedente": "La performance si mantiene solida (+2.14% a 3 giorni, +6.13% a 7 giorni, Alpha +45.42%), ma la cassa è rimasta inchiodata all'11.3% poiché il file config riportava ancora max_active_levels: 2 sui core e sui satelliti, mantenendo impegnati ordini pendenti multipli.",
+    "lezione_appresa": "Finché la cassa non supera stabilmente il 15-20%, il parametro max_active_levels deve rimanere tassativamente pari a 1 nel JSON attivo. Con soli 40 EUR di cassa libera, l'apertura di un secondo livello per asset satura istantaneamente il potere d'acquisto bloccando la flessibilità del bot."
   }
 ]
