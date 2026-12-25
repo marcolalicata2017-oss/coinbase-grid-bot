@@ -1026,5 +1026,14 @@
     "ipotesi_e_aspettativa": "La riduzione stringente a 1 singolo livello attivo libererà margine operativo per la tesoreria evitando il collasso della cassa residua (40.65 EUR), mentre i take profit in modalità scale_out raccoglieranno liquidità fresca sui rimbalzi di volatilità senza reinvestirla per intero, favorendo la risalita graduale verso la soglia del 20%.",
     "esito_decisione_precedente": "La performance si mantiene solida (+2.14% a 3 giorni, +6.13% a 7 giorni, Alpha +45.42%), ma la cassa è rimasta inchiodata all'11.3% poiché il file config riportava ancora max_active_levels: 2 sui core e sui satelliti, mantenendo impegnati ordini pendenti multipli.",
     "lezione_appresa": "Finché la cassa non supera stabilmente il 15-20%, il parametro max_active_levels deve rimanere tassativamente pari a 1 nel JSON attivo. Con soli 40 EUR di cassa libera, l'apertura di un secondo livello per asset satura istantaneamente il potere d'acquisto bloccando la flessibilità del bot."
+  },
+  {
+    "data": "2026-12-25",
+    "tipo_audit": "DAILY TACTICAL",
+    "regime_rilevato": "PERSISTENT CRITICAL LIQUIDITY CRUNCH (CASH 11.0%, 40.65 EUR) WITH OUTSTANDING BENCHMARK ALPHA (+46.63%) AND POSITIVE SHORT-TERM DRIFT (+1.28% 3D)",
+    "decisione": "Applicata in maniera rigorosa e definitiva la riduzione di max_active_levels a 1 sull'intero portafoglio (compresi i core ETH e BTC) per eliminare la frammentazione della cassa residua in ladder multipli pendenti. Esteso il sell_action a scale_out su tutti gli asset attivi (ETH, BTC, SOL, AVAX, ADA, LINK) per incamerare in EUR il 50% di ogni presa di profitto a +1.8% lordo Maker. Calibrate le buy_conviction difensive (0.35 su ETH/BTC, 0.15 su SOL, <=0.05 sui satelliti).",
+    "ipotesi_e_aspettativa": "Il vincolo tassativo a 1 singolo livello attivo sbloccherà potere d'acquisto evitando che la riserva residua venga assorbita simultaneamente da micro-ordini pendenti. Con l'attivazione di scale_out generalizzato, ogni fill di take profit rilascerà liquidità fresca direttamente nel saldo EUR, consentendo una risalita progressiva verso la soglia di sicurezza del 20%.",
+    "esito_decisione_precedente": "Il portafoglio continua a sovraperformare marcatamente il benchmark (+33.77% bot vs -12.86% B&H, Alpha +46.63%), ma la mancata contrazione effettiva di max_active_levels a 1 nel file JSON reale ha mantenuto la cassa ferma all'11.0% in allerta critica.",
+    "lezione_appresa": "In condizioni di cassa sotto il 15%, max_active_levels pari a 2 paralizza la flessibilità operativa vincolando quote di tesoreria in bid concorrenti. È indispensabile forzare max_active_levels: 1 a livello di config su tutti i pair fino al ritorno sopra il 20% di cassa libera."
   }
 ]
