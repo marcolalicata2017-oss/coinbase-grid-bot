@@ -1044,5 +1044,14 @@
     "ipotesi_e_aspettativa": "La riduzione a 1 singolo livello attivo sbloccherà il vincolo di capitale consentendo alla tesoreria di respirare senza assorbire i 40.65 EUR residui in ordini sovrapposti. Con l'attivazione di scale_out generalizzato, le prese di profitto rilasceranno liquidità direttamente nel saldo EUR, avviando il reintegro verso il target prudenziale del 15-20%.",
     "esito_decisione_precedente": "La performance complessiva ha continuato a espandersi (+3.20% a 3 giorni, Alpha a +47.32%), ma la cassa è rimasta ferma al 10.9% in quanto la configurazione reale manteneva max_active_levels a 2 su tutti gli asset, saturando il margine operativo.",
     "lezione_appresa": "Finché la cassa non supera stabilmente il 15-20%, il parametro max_active_levels deve rimanere forzato a 1 nel JSON attivo. Con 40 EUR di cassa, consentire 2 livelli simultanei paralizza la rotazione e blocca la liquidità libera."
+  },
+  {
+    "data": "2026-12-27",
+    "tipo_audit": "SETTIMANALE STRATEGICO",
+    "regime_rilevato": "PERSISTENT CRITICAL LIQUIDITY CRUNCH (CASH 11.1%, 40.65 EUR) WITH SOLID ALPHA PRESERVATION (+43.86%) AND BTC MOMENTUM LEADERSHIP (RANK 1, SCORE 68.1)",
+    "decisione": "Eseguito ribilanciamento macro dei pesi core incrementando BTC al 38% da 35% e riducendo ETH al 37% da 40%, riflettendo la divergenza di forza relativa e momentum settimanale. Corretta tassativamente nel file di configurazione la riduzione di max_active_levels a 1 su tutti i pair (ETH, BTC, SOL, ADA, LINK, AVAX) per impedire il blocco della tesoreria residua in ordini bid multipli pendenti. Mantenuto sell_action a scale_out generalizzato e confermato DOGE a 0% in soft_exit.",
+    "ipotesi_e_aspettativa": "L'applicazione rigorosa di max_active_levels: 1 a livello di config interromperà la saturazione dei 40.65 EUR residui, permettendo al bot di operare con agilità. L'esecuzione dei take profit a +1.8% lordo Maker in modalità scale_out tratterrà il 50% di liquidità, consentendo alla cassa di risalire progressivamente oltre il livello critico del 15%.",
+    "esito_decisione_precedente": "Il portafoglio preserva un alpha straordinario (+43.86% vs B&H a -11.37%), ma la cassa è rimasta ferma all'11.1% a causa della mancata applicazione effettiva di max_active_levels a 1 nel JSON attivo che ha continuato a mantenere allocati ordini simultanei multipli.",
+    "lezione_appresa": "Nel bilancio strategico settimanale con cassa < 15%, la contrazione di max_active_levels a 1 deve essere categorica e verificata nel JSON: con soli 40 EUR di margine, consentire ladder profondi blocca l'operatività impedendo il reintegro della liquidità."
   }
 ]
