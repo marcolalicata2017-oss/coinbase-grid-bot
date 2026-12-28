@@ -1053,5 +1053,16 @@
     "ipotesi_e_aspettativa": "L'applicazione rigorosa di max_active_levels: 1 a livello di config interromperà la saturazione dei 40.65 EUR residui, permettendo al bot di operare con agilità. L'esecuzione dei take profit a +1.8% lordo Maker in modalità scale_out tratterrà il 50% di liquidità, consentendo alla cassa di risalire progressivamente oltre il livello critico del 15%.",
     "esito_decisione_precedente": "Il portafoglio preserva un alpha straordinario (+43.86% vs B&H a -11.37%), ma la cassa è rimasta ferma all'11.1% a causa della mancata applicazione effettiva di max_active_levels a 1 nel JSON attivo che ha continuato a mantenere allocati ordini simultanei multipli.",
     "lezione_appresa": "Nel bilancio strategico settimanale con cassa < 15%, la contrazione di max_active_levels a 1 deve essere categorica e verificata nel JSON: con soli 40 EUR di margine, consentire ladder profondi blocca l'operatività impedendo il reintegro della liquidità."
-  }
+  },
+  [
+    {
+      "data": "2026-12-28",
+      "tipo_audit": "DAILY TACTICAL",
+      "regime_rilevato": "PERSISTENT CRITICAL LIQUIDITY CRUNCH (CASH 11.2%, 40.65 EUR) WITH RECORD BENCHMARK ALPHA (+46.23%) AND UNENFORCED MAX_ACTIVE_LEVELS CONFIG",
+      "decisione": "Eseguita tassativamente l'aggiornamento di max_active_levels a 1 nel JSON attivo su tutti i pair del portafoglio (BTC, ETH, SOL, LINK, AVAX, ADA, DOGE) per risolvere la saturazione della cassa causata dai sub-ladder. Mantenuto sell_action: scale_out generalizzato e grid_dist_sell a 0.018 (+1.30% netto Maker).",
+      "ipotesi_e_aspettativa": "La riduzione stringente e REALE a 1 solo livello attivo nel file config sbloccherà il margine di cassa residuo (40.65 EUR) eliminando gli ordini bid concorrenti. Le esecuzioni di take profit in modalitá scale_out inizieranno a far risalire la tesoreria verso il target di sicurezza del 15-20%.",
+      "esito_decisione_precedente": "La redditività relativa del portafoglio è straordinaria (+31.83% bot vs -14.40% B&H, Alpha +46.23%), ma la cassa è rimasta ferma all'11.2% poiché nelle sessioni precedenti max_active_levels figurava ancora a 2 nel config.json effettivo.",
+      "lezione_appresa": "Le direttive tattiche di gestione del rischio devono essere obbligatoriamente riflesse nei parametri del file JSON attivo. Con cassa < 15%, forzare max_active_levels: 1 è l'unica leva tecnica efficace per preservare la flessibilità del bot e prevenire il blocco totale dell'operatività."
+    }
+  ]
 ]
