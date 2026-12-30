@@ -670,6 +670,106 @@ def controlla_allarme_cassa():
         return False
 
 
+# ==========================================
+# ALLARMI ORDINI (solo notifiche, nessun blocco del trading)
+# ==========================================
+FILE_STATO_ALLARMI = "stato_allarmi_bot.txt"
+SOGLIA_RIFIUTI_CONSECUTIVI = 3   # rifiuti consecutivi prima dell'avviso
+ORE_WATCHDOG_ORDINI = 6          # ore senza nessun ordine aperto prima dell'avviso
+
+def _stato_allarmi_legge():
+    st = {}
+    try:
+        if os.path.exists(FILE_STATO_ALLARMI):
+            with open(FILE_STATO_ALLARMI, "r", encoding="utf-8") as f:
+                for riga in f:
+                    if "=" in riga:
+                        k, v = riga.rstrip("\n").split("=", 1)
+                        st[k.strip()] = v.strip()
+    except Exception as e:
+        print(f"⚠️ Lettura stato allarmi fallita: {e}", flush=True)
+    return st
+
+def _stato_allarmi_scrive(st):
+    try:
+        with open(FILE_STATO_ALLARMI, "w", encoding="utf-8") as f:
+            for k in ("rifiuti_consecutivi", "ultimo_errore", "ultimo_avviso_rifiuti",
+                      "senza_ordini_dal", "ultimo_avviso_ordini"):
+                if st.get(k):
+                    f.write(f"{k}={st[k]}\n")
+    except Exception as e:
+        print(f"⚠️ Scrittura stato allarmi fallita: {e}", flush=True)
+
+def registra_ordine_rifiutato(pair, lato, errore):
+    """Avvisa su Telegram dopo N rifiuti consecutivi di ordine (max un avviso al giorno).
+    Solo notifica: il bot continua a ritentare e non cambia nessuna regola di trading."""
+    try:
+        st = _stato_allarmi_legge()
+        n = int(st.get("rifiuti_consecutivi", "0") or 0) + 1
+        st["rifiuti_consecutivi"] = str(n)
+        st["ultimo_errore"] = f"{pair} {lato}: {str(errore)}".replace("\n", " ")[:300]
+        oggi = datetime.now().strftime("%Y-%m-%d")
+        if n >= SOGLIA_RIFIUTI_CONSECUTIVI and st.get("ultimo_avviso_rifiuti") != oggi:
+            invia_telegram(
+                f"🚫 *ORDINI RIFIUTATI DALLO SCAMBIO* ({n} di fila)\n"
+                f"Ultimo errore: {st['ultimo_errore']}\n\n"
+                f"ℹ️ Il bot continua a riprovare a ogni ciclo e non cambia nulla da solo. "
+                f"Finché lo scambio rifiuta, nessun acquisto e nessuna vendita possono essere eseguiti: "
+                f"conviene controllare il conto (notifiche, verifica, assistenza).")
+            st["ultimo_avviso_rifiuti"] = oggi
+            print(f"🚫 Allarme rifiuti ordini inviato ({n} di fila)", flush=True)
+        _stato_allarmi_scrive(st)
+    except Exception as e:
+        print(f"⚠️ Allarme rifiuti ordini fallito: {e}", flush=True)
+
+def registra_ordine_riuscito():
+    """Azzera il contatore dei rifiuti dopo un ordine piazzato con successo."""
+    try:
+        st = _stato_allarmi_legge()
+        if st.get("rifiuti_consecutivi") not in (None, "", "0"):
+            st["rifiuti_consecutivi"] = "0"
+            st.pop("ultimo_errore", None)
+            _stato_allarmi_scrive(st)
+    except Exception as e:
+        print(f"⚠️ Reset contatore rifiuti fallito: {e}", flush=True)
+
+def controlla_watchdog_ordini():
+    """Se non c'è NESSUN ordine aperto per ORE_WATCHDOG_ORDINI ore mentre il config ha asset
+    attivi, avvisa su Telegram (max un avviso al giorno). Solo notifica."""
+    try:
+        aperti = 0
+        for pair in list(CONFIG_ASSETS.keys()):
+            cfg = CONFIG_ASSETS[pair]
+            if not cfg.get("is_active", True) or cfg.get("exit_strategy") == "soft_exit":
+                continue
+            id_buy, id_sell = recupera_ordini_pair(pair)
+            if id_buy or id_sell:
+                aperti += 1
+        st = _stato_allarmi_legge()
+        adesso = datetime.now()
+        oggi = adesso.strftime("%Y-%m-%d")
+        if aperti > 0:
+            if st.pop("senza_ordini_dal", None):
+                _stato_allarmi_scrive(st)
+            return
+        dal = st.get("senza_ordini_dal")
+        if not dal:
+            st["senza_ordini_dal"] = adesso.isoformat(timespec="seconds")
+            _stato_allarmi_scrive(st)
+            return
+        ore = (adesso - datetime.fromisoformat(dal)).total_seconds() / 3600.0
+        if ore >= ORE_WATCHDOG_ORDINI and st.get("ultimo_avviso_ordini") != oggi:
+            invia_telegram(
+                f"🛑 *BOT SENZA ORDINI APERTI* da {ore:.0f} ore\n"
+                f"Nessuna griglia attiva su nessun asset, mentre il config li ha attivi.\n\n"
+                f"ℹ️ Solo segnalazione: il bot continua a girare. Se gli ordini vengono rifiutati, "
+                f"l'errore esatto è nel log del workflow su GitHub.")
+            st["ultimo_avviso_ordini"] = oggi
+            _stato_allarmi_scrive(st)
+            print(f"🛑 Allarme watchdog ordini inviato ({ore:.1f} ore senza ordini)", flush=True)
+    except Exception as e:
+        print(f"⚠️ Watchdog ordini fallito: {e}", flush=True)
+
 def controlla_avviso_sotto_costo():
     """Avvisa su Telegram quando una vendita chiude SOTTO il costo medio (fee incluse) dei lotti
     che sta smobilizzando. Fase "solo avviso" voluta da Marco: NON blocca nessuna vendita,
@@ -1097,6 +1197,7 @@ def piazza_nuova_griglia(pair, prezzo_rif, autorizza_buy=True, motivo_reset="Res
             buy_eseguito_ok = True
         except Exception as e:
             print(f"⚠️ Errore ordine BUY limite ({pair}): {e}", flush=True)
+            registra_ordine_rifiutato(pair, "BUY", e)
 
     # B. ORDINE SELL
     valore_crypto_disp = crypto_posseduta_disp * prezzo_sell
@@ -1132,8 +1233,10 @@ def piazza_nuova_griglia(pair, prezzo_rif, autorizza_buy=True, motivo_reset="Res
 
             except Exception as e:
                 print(f"⚠️ Errore ordine SELL limite ({pair}): {e}", flush=True)
+                registra_ordine_rifiutato(pair, "SELL", e)
 
     if buy_eseguito_ok or sell_eseguito_ok:
+        registra_ordine_riuscito()
         dettagli_ordini = []
         if buy_eseguito_ok: dettagli_ordini.append(f"🟢 BUY @ {prezzo_buy_grid:.2f} EUR (Conviction: {buy_conviction}x)")
         if sell_eseguito_ok: dettagli_ordini.append(f"🔴 SELL @ {prezzo_sell:.2f} EUR (Action: {sell_action})")
@@ -1355,6 +1458,8 @@ def main():
         traccia_portafoglio_giornaliero(prezzi_attuali, saldo_eur_totale, dict_cripto_totale, stati_cb)
     except Exception as e:
         print(f"⚠️ Errore tracciamento portafoglio: {e}", flush=True)
+
+    controlla_watchdog_ordini()
 
     print("✅ Ciclo completato!", flush=True)
 
