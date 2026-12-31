@@ -1,5 +1,3 @@
-rifiuti_consecutivi=1265
-ultimo_errore=ADA-EUR SELL: 403 Client Error: Forbidden {"error":"PERMISSION_DENIED","error_details":"User is not allowed to sell crypto","message":"User is not allowed to sell crypto"}
+rifiuti_consecutivi=0
 ultimo_avviso_rifiuti=2026-12-31
-senza_ordini_dal=2026-12-30T10:01:11
 ultimo_avviso_ordini=2026-12-31
