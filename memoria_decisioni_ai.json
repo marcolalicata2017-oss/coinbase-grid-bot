@@ -1073,5 +1073,14 @@
     "ipotesi_e_aspettativa": "La riduzione effettiva a 1 singolo livello attivo sbloccherà il margine operativo evitando che i 40.65 EUR di cassa vengano interamente assorbiti da ordini bid concorrenti. Le esecuzioni di take profit in modalità scale_out canalizzeranno il 50% di ogni fill direttamente in tesoreria EUR, consentendo l'avvio della risalita verso la soglia di sicurezza del 15-20%.",
     "esito_decisione_precedente": "Il portafoglio consolida un alpha eccezionale (+46.75% vs B&H -15.12%), ma la cassa è rimasta ferma all'11.2% a causa della configurazione attiva che manteneva ancora max_active_levels a 2 sui pair principali, immobilizzando la liquidità libera.",
     "lezione_appresa": "Finché la cassa non supera stabilmente il 15-20%, il parametro max_active_levels deve rimanere forzato a 1 nel JSON attivo. Con 40 EUR di cassa, consentire 2 livelli simultanei paralizza la rotazione e blocca la liquidità libera."
+  },
+  {
+    "data": "2026-12-31",
+    "tipo_audit": "DAILY TACTICAL",
+    "regime_rilevato": "PERSISTENT CRITICAL LIQUIDITY CRUNCH (CASH 11.0%, 40.65 EUR) WITH MASSIVE ALPHA ADVANTAGE (+45.50%) AND PERSISTENT CONFIG MISALIGNMENT (MAX_ACTIVE_LEVELS AT 2)",
+    "decisione": "Forzata categoricamente nel config.json la correzione di max_active_levels a 1 e sell_action a scale_out su tutti i pair attivi (BTC, ETH, SOL, LINK, AVAX, ADA), risolvendo la mancata applicazione nei cicli passati. Buy_conviction calibrate su valori difensivi (0.25 core, 0.10 SOL, <=0.03 satelliti). Mantenuto DOGE a 0% in soft_exit.",
+    "ipotesi_e_aspettativa": "La riduzione effettiva a 1 singolo livello attivo sbloccherà immediatamente il collaterale residuo (40.65 EUR) eliminando bid concorrenti multipli. La transizione a sell_action scale_out assicurerà che ogni chiusura in take profit a +1.8% lordo Maker incameri il 50% di liquidità fresca in EUR, avviando il risanamento della tesoreria verso la soglia del 15-20%.",
+    "esito_decisione_precedente": "Il portafoglio ha generato una solida tenuta (+1.74% a 3 giorni, Alpha a +45.50%), ma la configurazione attiva reale presentava ancora max_active_levels a 2 e sell_action a tranche, perpetuando il blocco della cassa all'11.0%.",
+    "lezione_appresa": "In condizioni di cassa critica (<15%), il disallineamento operativo dei parametri di laddering (max_active_levels > 1) e di scarico (tranche invece di scale_out) sabota il reintegro della tesoreria. La verifica dell'avvenuta scrittura nel JSON attivo è vincolante."
   }
 ]
