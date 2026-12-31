@@ -2352,3 +2352,5 @@ Data_Ora,Pair,Prezzo_Pivot,EMA50,Saldo_EUR_Pool,Crypto_Posseduta,Trend_OK,RSI,Vo
 2026-12-31 12:41:01,SOL-EUR,58.80,56.77,84.70,0.75500,True,73.0,1.53,57.62,60.45,2.00,2.80,"Inizializzazione Griglia 📈[Dynamic Profit HIGH: +2.8%]"
 2026-12-31 14:10:47,ADA-EUR,0.12,0.12,98.20,109.43000,True,54.7,0.08,0.12,0.13,2.00,1.80,"Inizializzazione Griglia"
 2026-12-31 15:20:48,ADA-EUR,0.12,0.12,88.16,109.43000,True,45.8,0.49,0.12,0.13,2.00,1.80,"Ripristino Ordine BUY 🧮[SELL su PMC]"
+2026-12-31 16:10:51,BTC-EUR,46795.16,46834.85,69.62,0.00072,True,30.3,0.33,45859.26,47637.47,2.00,1.80,"Ripristino Ordine BUY 🌊[Downtrend Buy Ladder] 🎯[Fast Harvesting: +1.8%]"
+2026-12-31 16:10:53,ADA-EUR,0.12,0.12,69.62,150.85000,True,31.5,0.27,0.12,0.12,2.00,1.80,"Ripristino Ordine BUY 🌊[Downtrend Buy Ladder] 🎯[Fast Harvesting: +1.8%] 🧮[SELL su PMC]"
