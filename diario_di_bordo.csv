@@ -2377,3 +2377,5 @@ Data_Ora,Pair,Prezzo_Pivot,EMA50,Saldo_EUR_Pool,Crypto_Posseduta,Trend_OK,RSI,Vo
 2027-01-01 19:40:55,LINK-EUR,7.15,7.13,131.94,5.70000,True,67.5,3.02,7.01,8.54,2.00,2.80,"SELL Eseguito su Exchange (Saldo Riallineato)"
 2027-01-01 19:40:57,AVAX-EUR,5.36,5.30,131.94,3.17400,True,67.6,0.04,5.25,5.61,2.00,1.80,"SELL Eseguito su Exchange (Saldo Riallineato)"
 2027-01-01 21:11:01,ADA-EUR,0.12,0.12,126.93,83.48000,True,55.5,0.03,0.12,0.12,2.00,1.80,"Ripristino Ordine BUY"
+2027-01-01 21:20:46,ETH-EUR,1508.17,1517.54,76.07,0.02951,True,43.9,0.89,1478.01,1535.32,2.00,1.80,"Ripristino Ordine BUY 🌊[Downtrend Buy Ladder]"
+2027-01-01 21:20:46,SOL-EUR,56.85,57.14,76.07,0.36500,True,45.4,0.79,55.71,57.87,2.00,1.80,"Ripristino Ordine BUY 🌊[Downtrend Buy Ladder]"
