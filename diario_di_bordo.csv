@@ -2380,3 +2380,4 @@ Data_Ora,Pair,Prezzo_Pivot,EMA50,Saldo_EUR_Pool,Crypto_Posseduta,Trend_OK,RSI,Vo
 2027-01-01 21:20:46,ETH-EUR,1508.17,1517.54,76.07,0.02951,True,43.9,0.89,1478.01,1535.32,2.00,1.80,"Ripristino Ordine BUY 🌊[Downtrend Buy Ladder]"
 2027-01-01 21:20:46,SOL-EUR,56.85,57.14,76.07,0.36500,True,45.4,0.79,55.71,57.87,2.00,1.80,"Ripristino Ordine BUY 🌊[Downtrend Buy Ladder]"
 2027-01-01 21:30:53,ETH-EUR,1489.74,1516.82,76.07,0.03602,False,36.3,2.26,1459.95,1516.56,2.00,1.80,"Attivazione Circuit Breaker (Rottura ATR Floor) 🌊[Downtrend Buy Ladder] 🎯[Fast Harvesting: +1.8%]"
+2027-01-01 21:40:44,ETH-EUR,1494.91,1517.02,76.07,0.03597,True,38.1,3.10,1465.01,1521.82,2.00,1.80,"Ripristino Ordine BUY 🌊[Downtrend Buy Ladder] 🎯[Fast Harvesting: +1.8%]"
