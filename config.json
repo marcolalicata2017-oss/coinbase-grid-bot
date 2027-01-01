@@ -3,14 +3,14 @@
     "allow_auto_rebalance": true,
     "model": "flexible_bands"
   },
-  "force_grid_realign": false,
+  "force_grid_realign": true,
   "assets": {
     "BTC-EUR": {
       "target_weight_pct": 38.0,
       "grid_dist_buy": 0.02,
       "grid_dist_sell": 0.018,
-      "buy_conviction": 0.25,
-      "sell_action": "tranche",
+      "buy_conviction": 1.0,
+      "sell_action": "scale_out",
       "max_active_levels": 2,
       "is_active": true,
       "exit_strategy": "none"
@@ -19,8 +19,8 @@
       "target_weight_pct": 37.0,
       "grid_dist_buy": 0.02,
       "grid_dist_sell": 0.018,
-      "buy_conviction": 0.25,
-      "sell_action": "tranche",
+      "buy_conviction": 0.5,
+      "sell_action": "scale_out",
       "max_active_levels": 2,
       "is_active": true,
       "exit_strategy": "none"
@@ -29,28 +29,8 @@
       "target_weight_pct": 10.0,
       "grid_dist_buy": 0.02,
       "grid_dist_sell": 0.018,
-      "buy_conviction": 0.1,
-      "sell_action": "tranche",
-      "max_active_levels": 2,
-      "is_active": true,
-      "exit_strategy": "none"
-    },
-    "LINK-EUR": {
-      "target_weight_pct": 5.0,
-      "grid_dist_buy": 0.02,
-      "grid_dist_sell": 0.018,
-      "buy_conviction": 0.02,
-      "sell_action": "tranche",
-      "max_active_levels": 2,
-      "is_active": true,
-      "exit_strategy": "none"
-    },
-    "AVAX-EUR": {
-      "target_weight_pct": 5.0,
-      "grid_dist_buy": 0.02,
-      "grid_dist_sell": 0.018,
-      "buy_conviction": 0.02,
-      "sell_action": "tranche",
+      "buy_conviction": 0.2,
+      "sell_action": "scale_out",
       "max_active_levels": 2,
       "is_active": true,
       "exit_strategy": "none"
@@ -60,7 +40,27 @@
       "grid_dist_buy": 0.02,
       "grid_dist_sell": 0.018,
       "buy_conviction": 0.03,
-      "sell_action": "tranche",
+      "sell_action": "scale_out",
+      "max_active_levels": 2,
+      "is_active": true,
+      "exit_strategy": "none"
+    },
+    "LINK-EUR": {
+      "target_weight_pct": 5.0,
+      "grid_dist_buy": 0.02,
+      "grid_dist_sell": 0.018,
+      "buy_conviction": 0.02,
+      "sell_action": "scale_out",
+      "max_active_levels": 2,
+      "is_active": true,
+      "exit_strategy": "none"
+    },
+    "AVAX-EUR": {
+      "target_weight_pct": 5.0,
+      "grid_dist_buy": 0.02,
+      "grid_dist_sell": 0.018,
+      "buy_conviction": 0.02,
+      "sell_action": "scale_out",
       "max_active_levels": 2,
       "is_active": true,
       "exit_strategy": "none"

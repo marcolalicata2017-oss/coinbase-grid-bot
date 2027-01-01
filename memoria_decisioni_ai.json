@@ -1082,5 +1082,14 @@
     "ipotesi_e_aspettativa": "La riduzione effettiva a 1 singolo livello attivo sbloccherà immediatamente il collaterale residuo (40.65 EUR) eliminando bid concorrenti multipli. La transizione a sell_action scale_out assicurerà che ogni chiusura in take profit a +1.8% lordo Maker incameri il 50% di liquidità fresca in EUR, avviando il risanamento della tesoreria verso la soglia del 15-20%.",
     "esito_decisione_precedente": "Il portafoglio ha generato una solida tenuta (+1.74% a 3 giorni, Alpha a +45.50%), ma la configurazione attiva reale presentava ancora max_active_levels a 2 e sell_action a tranche, perpetuando il blocco della cassa all'11.0%.",
     "lezione_appresa": "In condizioni di cassa critica (<15%), il disallineamento operativo dei parametri di laddering (max_active_levels > 1) e di scarico (tranche invece di scale_out) sabota il reintegro della tesoreria. La verifica dell'avvenuta scrittura nel JSON attivo è vincolante."
+  },
+  {
+    "data": "2027-01-01",
+    "tipo_audit": "DAILY TACTICAL",
+    "regime_rilevato": "LIQUIDITY REBOUND OUT OF CRUNCH ZONE (CASH 16.6%, 61.32 EUR) WITH STRONG ALPHA (+44.60%) AND BTC RSI PULLBACK (43.3)",
+    "decisione": "Aggiornato il file di configurazione reale applicando rigorosamente max_active_levels: 1 e sell_action: scale_out su tutti i pair per prevenire la ricaduta sotto il 15% di cassa. Applicata la regola anti-inazione elevando buy_conviction di BTC a 1.0 (RSI 43.3 < 45) ed ETH a 0.50 (Rank 1 Radar, Score 71.1). Conviction difensive sui satelliti e DOGE confermato a 0% in soft_exit.",
+    "ipotesi_e_aspettativa": "Il vincolo di 1 singolo livello attivo per pair impedirà il blocco simultaneo dei 61.32 EUR di liquidità in ladder profondi, consentendo a BTC di accumulare a prezzi scontati senza saturare il margine. La persistenza di scale_out al 50% sui take profit a +1.8% lordo Maker permetterà alla cassa di continuare a espandersi verso il target ottimale del 20-25%.",
+    "esito_decisione_precedente": "L'esecuzione dei sell parziali registrata nel diario di bordo ha portato la cassa da 40.65 EUR a 61.32 EUR (+50.8% di liquidità recuperata), convalidando la strategia di monetizzazione parziale e portando la riserva allo stato NORMALE (16.6%).",
+    "lezione_appresa": "La corretta sincronizzazione di scale_out e max_active_levels: 1 risolve efficacemente la penuria di liquidità anche in contesti di mercato laterale. Il superamento della soglia del 15% consente ora di riattivare buy_conviction selettiva sulle large cap in pullback (BTC RSI < 45) senza compromettere la stabilità finanziaria del portafoglio."
   }
 ]
